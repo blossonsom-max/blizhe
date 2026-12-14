@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="ru" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111313">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rahbmhCbA4lATWQDJwd22Nwd40lCaXZdL15Q+RWpA80=' https://telegram.org/js/telegram-web-app.js; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ближе · мои финансы</title>
+<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--bg:#111313;--fg:#f4f6f2;--muted:#a3aca6;--lime:#c5f990;--panel:#1b1f1e;--edge:#2b302e;--gap:clamp(14px,4.7vw,23px);--safe:max(9px,env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px));font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;background:var(--bg);color:var(--fg);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,form{margin:0}body{overscroll-behavior-y:none}body.show{overflow:hidden}
+body.obscure #app,body.obscure dialog{visibility:hidden}
+button,input,textarea,select{font:inherit;color:inherit;min-width:0}button,a{cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;text-align:left;padding:0;transition:opacity .15s,background .18s,transform .15s}
+button:active,a:active{transform:scale(.977);opacity:.84}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+button:disabled{opacity:.55;cursor:progress}a{text-decoration:none}svg{display:block;flex-shrink:0}
+b,strong,h3{font-weight:620}h1,h2,h3,strong,.row b,.line,.sub{overflow-wrap:anywhere}
+h1{font-size:clamp(23px,6.6vw,29px);line-height:1.13;letter-spacing:-.045em;font-weight:680}
+h2{font-size:20px;line-height:1.17;letter-spacing:-.035em;font-weight:650}h3{font-size:16px;letter-spacing:-.025em}
+p,small,.hint,.sub{line-height:1.45}p{overflow-wrap:anywhere}small,.hint,.sub,.fine,.bottom{color:var(--muted);font-size:13px;font-weight:400}
+.hint{font-size:14px}.fine{display:flex;align-items:center;justify-content:center;gap:6px}.prose p{font-size:15px;color:#c0c6c2}.prose h3:not(:first-child){margin-top:8px}
+.warn,.error{color:#ffae99;font-style:normal}.warning{color:#ffccb5;padding:14px 16px;background:#30251e;border-radius:16px;font-size:14px}.error{font-size:14px}.error:empty,[hidden]{display:none!important}.lime{color:var(--lime)}
+.flex,.header,.months,.section,.line,.row,.pair,.sheethead{display:flex;align-items:center;gap:12px}
+.header,.section,.line{justify-content:space-between}.stretch{flex:1;min-width:0}.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+.pair>*{flex:1}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+.gate,.main{margin:auto;max-width:560px;padding:calc(10px + var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px)) var(--gap) calc(94px + var(--safe))}
+.gate{max-width:464px;padding-bottom:calc(22px + var(--safe));min-height:min(100vh,800px);display:flex;flex-direction:column;gap:14px;justify-content:center}
+.header{min-height:50px;gap:6px}.tools{gap:4px}.brand{display:inline-flex;align-items:center;gap:7px;letter-spacing:-.06em;font-size:27px;font-weight:690}.brand svg{width:34px;height:34px}
+.round,.plain{display:inline-grid;flex-shrink:0;place-items:center;width:40px;height:40px;border-radius:50%;color:#dbdfdb}.round{background:#242827}.round.add{background:var(--lime);color:#182014;margin-left:5px;width:42px;height:42px}.round.add svg{width:25px;height:25px}
+.splash{min-height:80vh;display:flex;justify-content:center;align-items:center;font-size:32px;font-weight:700;letter-spacing:-1.6px}.splash span{color:var(--lime);margin-left:5px}
+.cover,.hero{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;background:linear-gradient(112deg,#253a30,#263f36 60%,#243932);box-shadow:inset 0 0 0 1px #ffffff08}
+.cover{height:clamp(146px,24vh,222px);margin-bottom:7px;display:flex;align-items:flex-start;padding:clamp(20px,4vh,33px) 23px}
+.cover h1{font-size:clamp(27px,7vw,34px);max-width:64%;line-height:1.04;letter-spacing:-.045em;text-shadow:0 2px 20px #1118}
+.land{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.sun{animation:rise .75s ease-out both}.glow{animation:glow 6s ease-in-out infinite alternate}
+@keyframes rise{from{transform:translateY(17px);opacity:.25}}@keyframes glow{to{opacity:.6;transform:translateY(-7px)}}
+.gate h2{font-size:24px}.gate form{gap:11px}.gate .fine{margin-top:5px}.gate>.secondary{background:transparent;color:var(--lime);min-height:35px}
+.primary,.secondary,.danger,.setup{min-height:51px;display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;width:100%;font-size:16px;font-weight:620;border-radius:16px;padding:11px 12px;line-height:1.24}
+.primary{color:#15230f;background:var(--lime)}.secondary,.setup{background:#292e2c}.danger{background:#392824;color:#ffaf98}.setup{margin-top:10px;font-size:14px;min-height:42px;background:#1e2922;color:var(--lime)}
+.months{justify-content:space-between;gap:0;margin:3px -6px 8px}.months .plain{color:var(--muted);height:36px}.months .plain svg{width:17px}
+.month{font-weight:540;display:flex;align-items:center;gap:7px;font-size:15px;padding:8px 14px}.month svg{color:var(--muted)}
+.heroMain{min-height:126px;padding:20px 20px 15px;display:flex;align-items:stretch}
+.heroBtn{display:flex;flex-direction:column;align-items:flex-start;width:100%;gap:3px}
+.label{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:500;line-height:1.35;color:#dce7dc}.hero .big{max-width:78%;text-shadow:0 2px 16px #172a23}.big{font-size:clamp(29px,8.5vw,39px);line-height:1.2;font-weight:640;letter-spacing:-.045em;display:block;font-variant-numeric:lining-nums tabular-nums}
+.hero .sub{color:#d8e6db;text-shadow:0 1px 5px #111}
+.forecast{display:grid;grid-template-columns:1fr 1fr auto;width:calc(100% - 18px);margin:0 9px 9px;align-items:center;gap:7px;border-radius:18px;background:#11201bea;color:#bbcbbf;padding:12px 10px 12px 14px;font-size:12px;backdrop-filter:blur(16px)}
+.forecast span{min-width:0;overflow-wrap:anywhere}.forecast b{font-size:16px;display:block;color:white;margin-top:3px;letter-spacing:-.025em}.forecast b.warn{color:#ffae99}
+.section{margin:19px 1px 10px;min-height:34px}.section h2{font-size:19.5px}
+.textbtn{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--lime);font-weight:520;font-size:13px;min-height:34px;flex-shrink:0}
+.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.goals.wide{grid-template-columns:1fr}
+.goalcard,.list,.empty,.card,.metric{background:var(--panel);border-radius:20px;width:100%;box-shadow:inset 0 0 0 1px #ffffff05}
+.goalcard{padding:15px;display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.goalcard:only-child{grid-column:1/-1}.goalcard .flex{width:100%;gap:7px}.goalcard .sub{display:block;font-size:12px;margin-top:4px}
+.goalcard h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.22}.prog{width:45px;height:45px;position:relative;display:grid;place-items:center;flex:none}.prog b{font-size:12px;letter-spacing:-.04em}.ring{position:absolute;inset:0;width:100%;height:100%}.arc{animation:arc .68s ease-out} @keyframes arc{from{stroke-dasharray:0 100}}
+.target{display:flex;flex-direction:column;gap:2px;max-width:100%}.target strong{font-size:19px;letter-spacing:-.035em}
+.pace{font-size:13px;color:#d3d9d4;background:#252b28;border-radius:11px;padding:10px;line-height:1.38;width:100%}
+.goalcard.full{padding:18px}.full .prog{width:61px;height:61px}.full .prog b{font-size:15px}.full .target{flex-direction:row;align-items:baseline;gap:7px;flex-wrap:wrap}.full h3{font-size:19px}.full .target strong{font-size:24px}
+.list{overflow:hidden}.row{width:100%;min-height:66px;padding:12px 15px;position:relative;line-height:1.22}.row+.row:before{content:"";position:absolute;top:0;left:63px;right:14px;background:var(--edge);height:1px}
+.row b,.row strong{font-size:15px;letter-spacing:-.02em}.row strong{max-width:46%;text-align:right}.row small{display:block;margin-top:4px;font-size:12.5px}.row>svg{color:var(--muted)}
+.empty{color:#dde7df;font-size:15px;text-align:left}.tag,.datebox{display:grid;place-content:center;justify-items:center;width:38px;height:38px;background:#2c3330;color:#cbd5d0;border-radius:13px;flex:none}
+.tag.income,.datebox{color:var(--lime);background:#293728}.tag.expense,.datebox.late{color:#ffc19b;background:#382d26}.tag.goal{color:#d1c1ff;background:#322e41}.tag.debt{color:#a1dbff;background:#23333d}
+.datebox{background:#292e2b;color:#edeee9;line-height:1;min-height:42px;height:auto;padding:4px}.datebox small{font-size:10px;color:inherit;text-align:center;line-height:1.05;margin-top:3px}
+.card{padding:15px 16px;display:block}.line{justify-content:space-between;font-size:14px;color:var(--muted);padding:5px 0;align-items:baseline}.line b{color:var(--fg);text-align:right;font-size:15px;max-width:68%}.line.total{margin-top:9px;padding-top:12px;border-top:1px solid #ffffff19;color:var(--fg)}.line.total b{color:var(--lime)}.line.large b{font-size:20px}
+.metric{padding:20px;display:grid;gap:8px;margin-top:13px}.metric.income,.metric.goal{background:#22362b}.metric.expense{background:#392e25}.metric.goal{background:#302c41}.metric.debt{background:#23313e}.metric .sub{color:#d4dcd7}
+.track{height:6px;border-radius:8px;background:#ffffff16;overflow:hidden;margin:6px 0}.track>div{height:100%;border-radius:inherit;animation:stretch .5s ease-out;transform-origin:left}
+@keyframes stretch{from{transform:scaleX(0)}}.cats .track{margin-top:4px;margin-bottom:12px}.cats .track:last-child{margin-bottom:6px}.bottom{margin-top:20px}
+nav{display:flex;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:558px;gap:1px;justify-content:space-around;z-index:3;align-items:center;padding:6px 7px var(--safe);background:#171a19f5;border-top:1px solid #ffffff0f;backdrop-filter:blur(20px)}
+nav button{display:grid;justify-items:center;gap:6px;color:#9da6a0;font-size:clamp(10px,2.85vw,12px);padding:7px 4px;flex:1;font-weight:480;letter-spacing:-.02em}
+nav button:nth-child(4){flex:1.45}nav .active{color:var(--lime)}
+.demo{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;width:100%;font-size:12px;background:#312d41;color:#dfd3ff;border-radius:14px;margin:2px 0 8px}
+dialog{padding:0 0 calc(17px + var(--safe));border:0;border-radius:28px 28px 0 0;background:#191c1b;color:var(--fg);margin:auto auto 0;width:min(100%,520px);max-height:92vh;max-height:92dvh;max-width:100%;overscroll-behavior:contain}
+dialog[open]{animation:up .22s ease-out}dialog::backdrop{background:#020504a8;backdrop-filter:blur(5px)}
+@keyframes up{from{opacity:.45;transform:translateY(25px)}}.inner{padding:0 var(--gap)}.inner .list,.inner .card{background:#222625}.inner .row{padding-inline:13px}.sheethead{position:sticky;top:0;z-index:2;background:#191c1bf7;padding:15px calc(var(--gap) - 6px) 15px var(--gap);gap:8px}
+.sheethead h2{flex:1;font-size:21px}.sheethead button{background:#282d2a;width:34px;height:34px}.sheethead button svg{width:17px}
+label,summary{display:block;font-size:13px;font-weight:510;color:#bdc6c0;line-height:1.4}label{min-width:0}
+input,textarea{border-radius:14px;width:100%;background:#272b29;color:var(--fg);border:1px solid #ffffff0a;padding:13px 14px;margin:6px 0 0;min-height:49px;display:block;font-size:16px;color-scheme:dark;outline:0}
+input[type=date],input[type=month]{appearance:none;text-align:left}input:focus,textarea:focus{border-color:var(--lime)}.num{font-size:23px;padding-block:10px;font-weight:570;letter-spacing:-.02em}
+input::placeholder,textarea::placeholder{font-size:15px;color:#929b94;opacity:1;font-weight:400}input::file-selector-button{border:0;background:#434b44;color:white;padding:6px;border-radius:6px}
+.pw{position:relative}.pw button{position:absolute;right:7px;bottom:5px;color:var(--muted)}.pw input{padding-right:52px}.gate input{margin-top:0}
+.seg{display:flex;padding:4px;gap:3px;background:#0f1210;border-radius:15px}
+.seg label{flex:1;position:relative;cursor:pointer}.seg label:last-child{flex:1.34}.seg input{width:1px;height:1px;min-height:0;opacity:0;position:absolute;padding:0}.seg span{display:block;text-align:center;min-height:37px;padding:9px 2px;font-size:13px;border-radius:12px}.seg input:checked+span{background:#333a34;color:var(--lime)}.seg input:focus-visible+span{outline:1px solid var(--lime)}
+#toast{display:none;pointer-events:none;position:fixed;z-index:99;max-width:90%;width:max-content;white-space:normal;overflow-wrap:anywhere;left:50%;transform:translateX(-50%);bottom:calc(79px + var(--safe));padding:12px 18px;line-height:1.3;color:#132017;background:#d3f0c4;border-radius:16px;box-shadow:0 8px 28px #0005;font-size:14px;font-weight:560}
+#toast.on{display:block}body.busy button{pointer-events:none}body.busy .primary{opacity:.62}body.busy:after,body.busy dialog:after{content:'';position:fixed;z-index:99;top:0;left:0;height:3px;background:var(--lime);width:100%;animation:progress 1s ease-in-out infinite}
+@keyframes progress{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.sparks{pointer-events:none;position:fixed;inset:0;z-index:9;overflow:hidden}.sparks i{width:7px;height:13px;top:-20px;position:absolute;animation:fall 1.8s ease-in}
+@keyframes fall{to{transform:translate(-50px,115vh) rotate(620deg)}}
+@media(min-width:570px){nav{border-radius:23px 23px 0 0}.main{padding-top:22px}dialog{border-radius:26px;margin:auto}.goalcard{padding:18px}.goalcard .prog{width:54px;height:54px}}
+@media(max-width:385px){.goalcard{padding:12px}.goalcard h3{font-size:14px}.goalcard .prog{width:37px;height:37px}.prog b{font-size:10px}.row{gap:9px;padding-inline:12px}.row strong{font-size:14px}.header h1{font-size:21px}.forecast{font-size:11px}.forecast b{font-size:14px}.header .tools{gap:0}.tools .plain{width:34px}.section h2{font-size:18px}.goalcard .sub{font-size:11px}.pair button{font-size:14px}.textbtn{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}.sparks{display:none}}
+@media(hover:hover){button:hover{filter:brightness(1.11)}.row:hover,.plain:hover,nav button:hover{background:#ffffff07}}
+.cover>div{width:100%}.cover h1{max-width:76%;font-size:clamp(25px,7vw,32px);overflow-wrap:normal;line-height:1.07}
+.goalcard:not(.full){position:relative;gap:18px}.goalcard:not(.full) .prog{position:absolute;bottom:15px;right:11px;width:40px;height:40px}
+.goalcard:not(.full) .target{padding-right:36px}.goalcard:not(.full) h3{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.target small{overflow-wrap:anywhere}.goalcard:not(.full) .target strong{font-size:17px}
+.heroBtn .big{max-width:100%}.heroBtn .big.long{font-size:clamp(20px,5.5vw,25px);background:#193329c7;max-width:100%;border-radius:8px;padding:3px}
+.line span{min-width:0}.heroBtn .big:not(.long){font-size:clamp(28px,8.2vw,38px)}
+@media(max-width:385px){.goalcard:not(.full) .prog{width:33px;height:33px;right:8px;bottom:12px}.goalcard:not(.full) .target{padding-right:26px}.goalcard:not(.full) .target strong{font-size:16px}.target small{font-size:11.5px}.cover{padding:21px 17px}}
+@media(max-width:345px){.goalcard:not(.full) .prog{top:9px;bottom:auto}.goalcard:not(.full) .flex{padding-right:29px}.goalcard:not(.full) .target{padding-right:0}.goalcard:not(.full) h3{font-size:13px}.header h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div id="app"><div class="splash">ближе<span>✦</span></div></div>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>(()=>{
+// Все денежные значения внутри модели — целые копейки. Даты — календарные,
+// без часового пояса. Факт хранится один раз, даже когда он закрывает план.
+(function (root) {
+  'use strict';
+
+  const MAX_AMOUNT = 99_999_999_999_999;
+  const kinds = ['income', 'expense', 'debt', 'goal'];
+  const itemFields = new Set([
+    'id', 'kind', 'name', 'amount', 'date', 'mode', 'category', 'payments',
+    'end', 'closed', 'closedPeriods'
+  ]);
+  const paymentFields = new Set(['id', 'amount', 'date', 'period']);
+  const dbFields = new Set(['version', 'opening', 'items']);
+  const empty = () => ({ version: 1, opening: 0, items: [] });
+  const pad = n => String(n).padStart(2, '0');
+  const ym = date => date.slice(0, 7);
+  const monthIndex = month => +month.slice(0, 4) * 12 + +month.slice(5, 7) - 1;
+  const byDate = (a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+  const validAmount = n => Number.isSafeInteger(n) && Math.abs(n) <= MAX_AMOUNT;
+  const validMonth = m => typeof m === 'string' && /^(?:19|20|21)\d\d-(?:0[1-9]|1[0-2])$/.test(m);
+  const lastDay = m => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)).getUTCDate();
+  const validDate = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) &&
+    validMonth(ym(d)) && +d.slice(8) >= 1 && +d.slice(8) <= lastDay(d);
+  function check(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+  function record(data, allowed) {
+    return data !== null && typeof data === 'object' && !Array.isArray(data) &&
+      Object.keys(data).every(k => allowed.has(k));
+  }
+  function add(a, b) {
+    const n = a + b;
+    check(Number.isSafeInteger(n), 'слишком большая итоговая сумма. проверь записи.');
+    return n;
+  }
+  function parse(input) {
+    const s = String(input).trim().replace(/\u2212/g, '-').replace(/[\u00A0\u202F]/g, ' ');
+    const match = /^([+-]?)(\d+|\d{1,3}(?: \d{3})+)(?:[.,](\d{1,2}))?$/.exec(s);
+    check(match, 'введи сумму в рублях, например 1 234,56.');
+    const n = Number(match[2].replace(/ /g, '') + (match[3] || '').padEnd(2, '0'));
+    check(validAmount(n), 'максимальная сумма — 999 999 999 999,99 ₽.');
+    return n && match[1] === '-' ? -n : n;
+  }
+
+  function monthAdd(month, delta) {
+    check(validMonth(month) && Number.isSafeInteger(delta), 'проверь месяц.');
+    const index = monthIndex(month) + delta;
+    const result = Math.floor(index / 12) + '-' + pad(index % 12 + 1);
+    check(validMonth(result), 'выбери год с 1900 по 2199.');
+    return result;
+  }
+  // Всегда берём число из исходной даты. 31.01 → 28.02 → 31.03.
+  function occurrence(start, month) {
+    return month + '-' + pad(Math.min(+start.slice(8), lastDay(month)));
+  }
+  function dateInMonth(start, month) {
+    check(validDate(start) && validMonth(month), 'проверь дату повторения.');
+    return occurrence(start, month);
+  }
+  function validPeriod(item, period) {
+    return validMonth(period) && period >= ym(item.date) &&
+      (!item.end || occurrence(item.date, period) <= item.end);
+  }
+
+  // Если today передан, будущие операции могут быть только плановыми.
+  function validate(db, today) {
+    check(today === undefined || validDate(today), 'проверь текущую дату.');
+    check(record(db, dbFields) && db.version === 1 && Array.isArray(db.items),
+      'не узнаю формат копии. выбери файл с данными приложения.');
+    check(validAmount(db.opening), 'проверь начальный баланс.');
+    const ids = new Set();
+    function remember(id) {
+      check(typeof id === 'string' && /^[a-zA-Z0-9_-]{1,100}$/.test(id) && !ids.has(id),
+        'в данных есть повторяющийся или неверный идентификатор.');
+      ids.add(id);
+    }
+    for (const item of db.items) {
+      check(record(item, itemFields), 'проверь формат записи.');
+      remember(item.id);
+      const { kind, mode, amount, date, payments, category, name, closedPeriods = [] } = item;
+      const financial = kind === 'income' || kind === 'expense';
+      check(kinds.includes(kind) && (mode === 'plan' || (financial && ['actual', 'monthly'].includes(mode))),
+        'проверь тип записи и повторение.');
+      check(typeof name === 'string' && name.trim() && name.length <= 120,
+        'укажи название до 120 символов.');
+      check(typeof category === 'string' && category.length <= 80,
+        'укажи категорию до 80 символов.');
+      check(validAmount(amount) && amount > 0, 'укажи сумму больше нуля.');
+      check(validDate(date), 'укажи дату с 1900 по 2199 год.');
+      check(!today || mode !== 'actual' || date <= today,
+        'для будущей даты выбери план.');
+      check(item.end === undefined || item.end === '' ||
+        (mode === 'monthly' && validDate(item.end) && item.end >= date),
+        'проверь дату окончания повторений.');
+      check(item.closed === undefined || item.closed === false ||
+        (item.closed === true && financial && mode === 'plan'), 'нельзя закрыть эту запись вручную.');
+      check(Array.isArray(closedPeriods) && new Set(closedPeriods).size === closedPeriods.length &&
+        closedPeriods.every(p => mode === 'monthly' && validPeriod(item, p)),
+        'проверь закрытые месяцы. они должны входить в срок повторения.');
+      if (mode === 'actual') {
+        check(payments === undefined || (Array.isArray(payments) && !payments.length),
+          'к фактической операции нельзя привязать другие платежи.');
+        continue;
+      }
+      check(Array.isArray(payments), 'нет списка платежей.');
+      const daily = new Map();
+      let total = 0;
+      for (const p of payments) {
+        check(record(p, paymentFields), 'проверь формат платежа.');
+        remember(p.id);
+        check(validAmount(p.amount) && (kind === 'goal' ? p.amount !== 0 : p.amount > 0),
+          'проверь сумму платежа.');
+        check(validDate(p.date) && (!today || p.date <= today),
+          'укажи фактическую дату операции не позже сегодняшнего дня.');
+        check(mode === 'monthly' ? validPeriod(item, p.period) : p.period === undefined,
+          'платёж привязан к месяцу за пределами повторения.');
+        total = add(total, p.amount);
+        if (kind === 'goal') daily.set(p.date, add(daily.get(p.date) || 0, p.amount));
+      }
+      check(kind !== 'debt' || total <= amount, 'сумма выплат больше обязательства.');
+      if (kind === 'goal') {
+        let saved = 0;
+        for (const d of [...daily.keys()].sort()) {
+          saved = add(saved, daily.get(d));
+          check(saved >= 0, 'на эту дату в цели не хватает денег для снятия.');
+        }
+      }
+    }
+    return db;
+  }
+
+  function snapshot(db, month, today) {
+    check(validMonth(month) && validDate(today), 'проверь дату и месяц.');
+    validate(db, today);
+    // Небольшой файл импорта может развернуться в миллионы повторений.
+    // Остановимся до выделения памяти под такой список.
+    let occurrences = 0;
+    for (const item of db.items) {
+      if (item.mode !== 'monthly') continue;
+      const last = item.end && ym(item.end) < month ? ym(item.end) : month;
+      occurrences += Math.max(0, monthIndex(last) - monthIndex(item.date) + 1);
+      check(occurrences <= 100_000, 'слишком много ежемесячных повторений. проверь даты.');
+    }
+    const plans = [], pending = [], overdue = [], goals = [], facts = [];
+    const totals = Object.fromEntries(kinds.map(kind => [kind, { plan: 0, actual: 0, remaining: 0 }]));
+    let balance = db.opening, reserved = 0, pastBalance = db.opening, expected = 0;
+    const current = ym(today);
+    const direction = kind => kind === 'income' ? 1 : -1;
+    function fact(item, payment, period) {
+      const { amount, date } = payment || item;
+      const delta = direction(item.kind) * amount;
+      if (item.kind === 'goal') reserved = add(reserved, amount);
+      else balance = add(balance, delta);
+      if (ym(date) <= month) pastBalance = add(pastBalance, delta);
+      if (ym(date) === month) {
+        facts.push({ item, payment, period, date, amount });
+        const total = totals[item.kind];
+        total.actual = add(total.actual, amount);
+      }
+    }
+    function plan(item, period, date, paid, manual) {
+      const { amount, kind } = item;
+      const remaining = manual ? 0 : Math.max(0, amount - paid);
+      const closed = !remaining;
+      const row = { item, period, date, amount, paid, remaining, closed, overdue: !closed && date < today };
+      if (period === month) {
+        const total = totals[kind];
+        total.plan = add(total.plan, amount);
+        total.remaining = add(total.remaining, remaining);
+        if (kind !== 'goal') plans.push(row);
+      }
+      if (kind === 'goal') goals.push(row);
+      else if (!closed && period <= month) {
+        pending.push(row);
+        if (row.overdue) overdue.push(row);
+        expected = add(expected, direction(kind) * remaining);
+      }
+    }
+    for (const item of db.items) {
+      const first = ym(item.date);
+      if (item.mode === 'actual') {
+        fact(item, null, first);
+        continue;
+      }
+      const paid = new Map();
+      for (const p of item.payments) {
+        const period = p.period || first;
+        paid.set(period, add(paid.get(period) || 0, p.amount));
+        fact(item, p, period);
+      }
+      if (item.mode !== 'monthly') {
+        plan(item, first, item.date, paid.get(first) || 0, item.closed);
+        continue;
+      }
+      const closed = new Set(item.closedPeriods);
+      for (let m = first; m <= month; m = monthAdd(m, 1)) {
+        const date = occurrence(item.date, m);
+        if (item.end && date > item.end) break;
+        plan(item, m, date, paid.get(m) || 0, closed.has(m));
+        if (m === month) break;
+      }
+    }
+    plans.sort(byDate);
+    pending.sort(byDate);
+    goals.sort(byDate);
+    overdue.sort(byDate);
+    facts.sort((a, b) => byDate(b, a));
+    const free = add(balance, -reserved);
+    const forecast = month < current ? pastBalance : add(free, expected);
+    return { month, today, plans, pending, overdue, goals, facts, totals, balance, reserved, free, forecast };
+  }
+
+  const api = Object.freeze({ empty, validate, parse, monthAdd, dateInMonth, snapshot });
+  root.Ledger = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(globalThis);
+
+;
+// Личный бюджет. Один формат для локального режима, Telegram и резервных копий.
+// Все операции с открытым текстом и ключами выполняются в памяти браузера.
+(function (root) {
+  'use strict';
+
+  const PREFIX = 'budget_v1_';
+  const HEAD = PREFIX + 'head';
+  const CHUNK = 4096;
+  const MAX_PARTS = 320; // Telegram: до 1024 ключей на пользователя. Есть место для смены ревизии.
+  const MAX_BACKUP = CHUNK * MAX_PARTS;
+  const MAX_PLAIN = 8 * 1024 * 1024;
+  const ROUNDS = 600000;
+  const enc = new TextEncoder();
+  const messages = {
+    UNSUPPORTED: 'для шифрования нужен современный браузер. обнови Telegram или браузер.',
+    LOCAL: 'нет доступа к памяти браузера. проверь разрешения и свободное место.',
+    CLOUD: 'Telegram не подтвердил операцию. проверь интернет и открой приложение заново.',
+    PROBE: 'не удалось подтвердить запись и чтение в Telegram. проверь интернет и повтори проверку.',
+    CLEANUP: 'Telegram не подтвердил удаление временной записи. она содержит только зашифрованные тестовые данные.',
+    PASSWORD: 'проверь пароль. если он верный, возможно, копия повреждена.',
+    LENGTH: 'введи пароль длиной от 10 до 512 символов.',
+    FORMAT: 'не удалось прочитать данные. проверь целостность копии.',
+    EMPTY: 'сохранённых данных пока нет.',
+    CONFLICT: 'записи уже изменились. открой приложение заново, чтобы увидеть свежие данные.',
+    BUSY: 'предыдущее действие ещё выполняется. подожди немного.',
+    LOCKED: 'приложение заблокировано. введи пароль ещё раз.',
+    LARGE: 'слишком большой объём данных. сохрани резервную копию и освободи место.'
+  };
+  function fail(code) {
+    throw Object.assign(new Error(messages[code]), { code });
+  }
+  function checkCrypto() {
+    if (!root.crypto?.subtle || !root.crypto.getRandomValues) fail('UNSUPPORTED');
+  }
+  function random(n) {
+    return root.crypto.getRandomValues(new Uint8Array(n));
+  }
+  function base64(bytes) {
+    let result = '';
+    for (let i = 0; i < bytes.length; i += 8192) {
+      result += String.fromCharCode(...bytes.subarray(i, i + 8192));
+    }
+    return btoa(result);
+  }
+  function bytes(s, length) {
+    if (typeof s !== 'string' || !s.length || s.length % 4 !== 0) fail('FORMAT');
+    let data;
+    try { data = atob(s); } catch { fail('FORMAT'); }
+    if ((length && data.length !== length) || btoa(data) !== s) fail('FORMAT');
+    return Uint8Array.from(data, c => c.charCodeAt(0));
+  }
+  async function keyFor(password, salt) {
+    checkCrypto();
+    if (typeof password !== 'string' || password.length > 512 || !password) fail('PASSWORD');
+    const raw = enc.encode(password);
+    try {
+      const base = await root.crypto.subtle.importKey('raw', raw, 'PBKDF2', false, ['deriveKey']);
+      return await root.crypto.subtle.deriveKey(
+        {name: 'PBKDF2', salt, iterations: ROUNDS, hash: 'SHA-256'},
+        base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']
+      );
+    } finally { raw.fill(0); }
+  }
+  function gcm(iv, format, salt) {
+    return {
+      name: 'AES-GCM', iv, tagLength: 128,
+      additionalData: enc.encode('budget/1/PBKDF2-SHA256/600000/AES-256-GCM/' + format + '/' + salt)
+    };
+  }
+  async function transform(input, stream) {
+    // Поток проверяется до выделения единого буфера для распакованного архива.
+    const reader = new Blob([input]).stream().pipeThrough(stream).getReader();
+    const pieces = [];
+    let length = 0;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        length += value.byteLength;
+        if (length > MAX_PLAIN) fail('LARGE');
+        pieces.push(value);
+      }
+    } finally { await reader.cancel().catch(() => {}); }
+    const result = new Uint8Array(length);
+    let pos = 0;
+    for (const q of pieces) { result.set(q, pos); pos += q.length; }
+    return result;
+  }
+  async function seal(db, key, salt) {
+    let plain = enc.encode(JSON.stringify(db));
+    if (!plain.length) fail('FORMAT');
+    if (plain.length > MAX_PLAIN) fail('LARGE');
+    let format = 'json';
+    if (plain.length > 256 && root.CompressionStream && root.DecompressionStream && root.Blob?.prototype.stream) {
+      const smaller = await transform(plain, new CompressionStream('gzip'));
+      if (smaller.length < plain.length) { plain = smaller; format = 'gzip'; }
+    }
+    const iv = random(12);
+    const encrypted = await root.crypto.subtle.encrypt(gcm(iv, format, salt), key, plain);
+    const text = JSON.stringify({v: 1, format, salt, iv: base64(iv), data: base64(new Uint8Array(encrypted))});
+    if (text.length > MAX_BACKUP) fail('LARGE');
+    return text;
+  }
+  async function open(text, password) {
+    if (typeof text !== 'string' || !text.length) fail('FORMAT');
+    if (text.length > MAX_BACKUP) fail('LARGE');
+    let pack;
+    try { pack = JSON.parse(text); } catch { fail('FORMAT'); }
+    if (pack?.v !== 1 || !['json', 'gzip'].includes(pack.format) || Object.keys(pack).length !== 5) fail('FORMAT');
+    const {format, salt} = pack;
+    const iv = bytes(pack.iv, 12);
+    const encrypted = bytes(pack.data);
+    if (encrypted.length <= 16) fail('FORMAT');
+    const key = await keyFor(password, bytes(salt, 16));
+    let plain;
+    try {
+      plain = new Uint8Array(await root.crypto.subtle.decrypt(gcm(iv, format, salt), key, encrypted));
+    } catch { fail('PASSWORD'); }
+    if (format === 'gzip') {
+      if (!root.DecompressionStream || !root.Blob?.prototype.stream) fail('UNSUPPORTED');
+      try { plain = await transform(plain, new DecompressionStream('gzip')); }
+      catch (e) { fail(e.code === 'LARGE' ? 'LARGE' : 'FORMAT'); }
+    }
+    let db;
+    try { db = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(plain)); }
+    catch { fail('FORMAT'); }
+    return {db, key, salt};
+  }
+
+  // В localStorage вся версия помещается в одну атомарную запись setItem.
+  function localAdapter() {
+    function head() {
+      try { return root.localStorage.getItem(HEAD) || ''; }
+      catch { fail('LOCAL'); }
+    }
+    function commit(previous, text, check) {
+      check();
+      if (head() !== previous) fail('CONFLICT');
+      try { root.localStorage.setItem(HEAD, text); }
+      catch { fail('LOCAL'); }
+      if (head() !== text) fail('CONFLICT');
+      return text;
+    }
+    return {head, read: h => h, commit};
+  }
+
+  function cloudAdapter(cloud) {
+    function call(method, ...args) {
+      return new Promise((resolve, reject) => {
+        const bad = () => reject(Object.assign(new Error(messages.CLOUD), {code: 'CLOUD'}));
+        const timer = setTimeout(bad, 15000);
+        try {
+          cloud[method](...args, (error, value) => {
+            clearTimeout(timer);
+            if (error || (['setItem', 'removeItems'].includes(method) && value !== true)) bad();
+            else resolve(value);
+          });
+        } catch { clearTimeout(timer); bad(); }
+      });
+    }
+    async function head() {
+      const h = await call('getItem', HEAD);
+      if (h == null || h === '') return '';
+      if (typeof h !== 'string' || h.length > CHUNK) fail('FORMAT');
+      return h;
+    }
+    function keys(h) {
+      if (!h || h[0] === '{') return [];
+      const match = /^parts_([0-9]{13}_[a-f0-9]{24})_([0-9]{1,3})$/.exec(h);
+      if (!match || +match[2] < 2 || +match[2] > MAX_PARTS) fail('FORMAT');
+      return Array.from({length: +match[2]}, (_, i) => PREFIX + match[1] + '_' + i);
+    }
+    async function read(h) {
+      const list = keys(h);
+      if (!list.length) return h;
+      let text = '';
+      for (let i = 0; i < list.length; i += 8) {
+        const batch = list.slice(i, i + 8);
+        const values = await call('getItems', batch);
+        for (const k of batch) {
+          const part = values?.[k];
+          if (typeof part !== 'string' || !part.length || part.length > CHUNK) fail('FORMAT');
+          text += part;
+        }
+      }
+      return text;
+    }
+    async function remove(list) {
+      for (let i = 0; i < list.length; i += 64) {
+        await call('removeItems', list.slice(i, i + 64));
+      }
+    }
+    // Части прерванной выгрузки не переиспользуются. Очищаем только свои
+    // старые сегменты, исключая активный набор. Проверяем ревизию после списка.
+    async function sweep(previous) {
+      if (!cloud.getKeys) return;
+      const all = await call('getKeys');
+      const live = new Set(keys(previous));
+      const cutoff = Date.now() - 86400000;
+      const old = all.filter(k => {
+        const id = /^budget_v1_([0-9]{13})_[a-f0-9]{24}_[0-9]{1,3}$/.exec(k);
+        return id && Number(id[1]) < cutoff && !live.has(k);
+      });
+      if (old.length && await head() === previous) await remove(old);
+    }
+    let swept = false;
+    async function commit(previous, text, check) {
+      let pointer = text, staged = [], switched = false;
+      if (text.length > CHUNK) {
+        if (await head() !== previous) fail('CONFLICT');
+        if (!swept) { await sweep(previous).catch(() => {}); swept = true; }
+        const id = Array.from(random(12), b => b.toString(16).padStart(2, '0')).join('');
+        pointer = 'parts_' + Date.now() + '_' + id + '_' + Math.ceil(text.length / CHUNK);
+        staged = keys(pointer);
+      }
+      try {
+        // Записываем новую версию в собственные ключи и сверяем до смены указателя.
+        for (let i = 0; i < staged.length; i += 3) {
+          check();
+          const batch = staged.slice(i, i + 3);
+          const done = await Promise.allSettled(batch.map((k, j) =>
+            call('setItem', k, text.slice((i + j) * CHUNK, (i + j + 1) * CHUNK))
+          ));
+          if (done.some(r => r.status !== 'fulfilled')) fail('CLOUD');
+        }
+        if (staged.length && await read(pointer) !== text) fail('CLOUD');
+        // CloudStorage не поддерживает CAS. Проверяем ревизию с обеих сторон
+        // записи. Для двух устройств не гарантируется одновременная правка.
+        if (await head() !== previous) fail('CONFLICT');
+        check();
+        switched = true; // При потере ответа сервер уже мог принять указатель.
+        await call('setItem', HEAD, pointer);
+        if (await head() !== pointer) fail('CONFLICT');
+        await remove(keys(previous)).catch(() => {});
+        return pointer;
+      } catch (e) {
+        if (!switched && staged.length) await remove(staged).catch(() => {});
+        throw e;
+      }
+    }
+    return {head, read, commit, remove};
+  }
+
+  function create(cloud) {
+    const adapter = cloud === null ? localAdapter() : cloudAdapter(cloud);
+    let session = null, busy = false, epoch = 0;
+    function lock() { session = null; epoch++; }
+    async function exclusive(task) {
+      if (busy) fail('BUSY');
+      busy = true;
+      const started = epoch;
+      const check = () => { if (started !== epoch) fail('LOCKED'); };
+      try { return await task(check); } finally { busy = false; }
+    }
+    async function write(state, db, check) {
+      const text = await seal(db, state.key, state.salt);
+      check();
+      let pointer, started = false;
+      const commit = () => {
+        started = true;
+        check();
+        return adapter.commit(state.pointer, text, check);
+      };
+      try {
+        pointer = root.window && root.navigator?.locks?.request
+          ? await root.navigator.locks.request(HEAD, commit) : await commit();
+      } catch (e) {
+        // В некоторых встроенных WebView браузер запрещает Web Locks.
+        // Повтор возможен только до самого первого обращения к хранилищу.
+        if (started || e.name !== 'SecurityError') throw e;
+        pointer = await commit();
+      }
+      check();
+      session = {key: state.key, salt: state.salt, text, pointer};
+    }
+    return Object.freeze({
+      lock,
+      async exists() { checkCrypto(); return !!(await adapter.head()); },
+      init(password, db) {
+        return exclusive(async check => {
+          checkCrypto();
+          if (typeof password !== 'string' || password.trim().length < 10 || password.length > 512) fail('LENGTH');
+          const salt = random(16);
+          const key = await keyFor(password, salt);
+          await write({key, salt: base64(salt), pointer: ''}, db, check);
+        });
+      },
+      unlock(password) {
+        return exclusive(async check => {
+          session = null;
+          const pointer = await adapter.head();
+          if (!pointer) fail('EMPTY');
+          const text = await adapter.read(pointer);
+          const {db, key, salt} = await open(text, password);
+          if (await adapter.head() !== pointer) fail('CONFLICT');
+          check();
+          session = {key, salt, text, pointer};
+          return db;
+        });
+      },
+      save(db) {
+        return exclusive(async check => {
+          if (!session) fail('LOCKED');
+          await write(session, db, check);
+        });
+      },
+      async backup() {
+        if (busy) fail('BUSY');
+        if (!session) fail('LOCKED');
+        return session.text;
+      }
+    });
+  }
+  // Проверка работает с единственным маленьким тестовым объектом. Обёртка
+  // не пропускает переданные ей имена ключей в настоящее хранилище.
+  async function probe(cloud) {
+    checkCrypto();
+    const id = Array.from(random(12), b => b.toString(16).padStart(2, '0')).join('');
+    const temp = 'probe_' + id + '_head';
+    const password = base64(random(24));
+    let touched = false;
+    const sandbox = {
+      getItem(k, cb) {
+        if (k !== HEAD) fail('PROBE');
+        cloud.getItem(temp, cb);
+      },
+      setItem(k, v, cb) {
+        if (k !== HEAD) fail('PROBE');
+        touched = true;
+        cloud.setItem(temp, v, cb);
+      },
+      removeItems(keys, cb) {
+        if (!touched || keys.length !== 1 || keys[0] !== HEAD) fail('PROBE');
+        cloud.removeItems([temp], cb);
+      }
+    };
+    const sample = {version: 1, opening: 100, items: []};
+    let current = Vault.create(sandbox);
+    try {
+      await current.init(password, sample);
+      current.lock();
+      current = Vault.create(sandbox);
+      const loaded = await current.unlock(password);
+      if (JSON.stringify(loaded) !== JSON.stringify(sample)) fail('PROBE');
+      sample.opening += 50;
+      await current.save(sample);
+      current.lock();
+      current = Vault.create(sandbox);
+      const changed = await current.unlock(password);
+      if (JSON.stringify(changed) !== JSON.stringify(sample)) fail('PROBE');
+    } catch { fail('PROBE'); }
+    finally {
+      current.lock();
+      if (touched) {
+        try {
+          await cloudAdapter(sandbox).remove([HEAD]);
+          if (await current.exists()) fail('CLEANUP');
+        } catch { fail('CLEANUP'); }
+      }
+    }
+    return true;
+  }
+  const Vault = Object.freeze({
+    create, probe,
+    maxBackupBytes: MAX_BACKUP,
+    async restore(text, password) { return (await open(text, password)).db; }
+  });
+  root.Vault = Vault;
+  if (typeof module !== 'undefined' && module.exports) module.exports = Vault;
+})(globalThis);
+
+;
+(function () {
+  'use strict';
+
+  const sections = { income: 'доходы', expense: 'расходы', debt: 'обязательства', goal: 'цели' };
+  const date = value => value ? value.split('-').reverse().join('.') : '';
+
+  // Only integer cents are allowed to reach an unquoted numeric cell.
+  function money(cents) {
+    if (cents == null) return '';
+    if (!Number.isSafeInteger(cents)) throw new Error('некорректная сумма в выгрузке');
+    const digits = String(Math.abs(cents)).padStart(3, '0');
+    return (cents < 0 ? '-' : '') + digits.slice(0, -2) + ',' + digits.slice(-2);
+  }
+
+  function text(value) {
+    if (value == null || value === '') return '';
+    let s = String(value).replace(/[\x00-\x1f\x7f-\x9f\u2028\u2029]/g, ' ');
+    // Guard formula-like text in Excel, including full-width variants.
+    if (/^[\s\u200b-\u200f\u202a-\u202e\u2060-\u206f]*[=+@＝＋－＠-]/.test(s)) s = '\t' + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function csv(db, today) {
+    const lines = [[
+      'дата', 'раздел', 'название', 'категория', 'запись',
+      'факт, ₽', 'изменение накоплений, ₽', 'разовый план, ₽', 'ежемесячно, ₽',
+      'сумма цели, ₽', 'начальный баланс, ₽',
+      today ? 'статус на ' + date(today) : 'статус', 'месяц плана', 'повторять до',
+      'вручную закрытые месяцы', 'ID записи', 'ID платежа'
+    ].map(text).join(';')];
+
+    function row(item, type, fields) {
+      lines.push([
+        text(date(fields.date)), text(sections[item.kind]), text(item.name), text(item.category), text(type),
+        money(fields.cash), money(fields.saved), money(fields.plan), money(fields.monthly),
+        money(fields.target), money(fields.opening), text(fields.status), text(fields.period),
+        text(date(fields.end)), text(fields.closedPeriods), text(item.id), text(fields.paymentId)
+      ].join(';'));
+    }
+
+    row({ name: 'начальный баланс' }, 'старт', { opening: db.opening });
+    for (const item of db.items) {
+      const { amount, kind, mode, payments = [] } = item;
+      const sign = kind === 'income' ? 1 : -1;
+      const goal = kind === 'goal';
+      if (mode === 'actual') {
+        row(item, 'факт', { date: item.date, cash: sign * amount });
+        continue;
+      }
+
+      if (mode === 'monthly') {
+        row(item, 'ежемесячный план', {
+          date: item.date, monthly: sign * amount, end: item.end,
+          closedPeriods: (item.closedPeriods || []).join(', '),
+          status: item.date > today ? 'предстоит' : item.end && item.end < today ? 'завершён' : 'действует'
+        });
+      } else {
+        const paid = payments.reduce((sum, p) => !today || p.date <= today ? sum + p.amount : sum, 0);
+        const status = item.closed ? 'закрыто вручную' : paid >= amount ? 'выполнено'
+          : item.date < today ? 'срок прошёл' : paid > 0 ? 'частично' : 'в плане';
+        row(item, goal ? 'цель' : 'разовый план', {
+          date: item.date, status, target: goal ? amount : null, plan: goal ? null : sign * amount
+        });
+      }
+
+      for (const p of payments) {
+        const type = goal ? (p.amount < 0 ? 'снятие с цели' : 'взнос на цель')
+          : kind === 'income' ? 'поступление' : 'платёж';
+        row(item, type, {
+          date: p.date, period: p.period || item.date.slice(0, 7), paymentId: p.id,
+          cash: goal ? null : sign * p.amount, saved: goal ? p.amount : null
+        });
+      }
+    }
+    return '\ufeff' + lines.join('\r\n') + '\r\n';
+  }
+
+  globalThis.Report = Object.freeze({ csv });
+  if (typeof module !== 'undefined' && module.exports) module.exports = globalThis.Report;
+})();
+
+;
+(function () {
+  'use strict';
+
+  const rubles = new Intl.NumberFormat('ru-RU', {
+    style: 'currency', currency: 'RUB', minimumFractionDigits: 0, maximumFractionDigits: 2
+  });
+  const size = bytes => bytes < 1024 ? bytes + ' Б'
+    : (bytes / 1024).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + ' КБ';
+
+  async function exportData(ctx, kind) {
+    if (!ctx.db || !['csv', 'json'].includes(kind)) return;
+    const csv = kind === 'csv';
+    const ui = ctx.sheet(csv ? 'экспорт для Excel' : 'резервная копия',
+      '<div class="stack" data-out><p class="hint">готовлю файл…</p></div>',
+      ctx.settings).querySelector('[data-out]');
+    try {
+      const data = csv ? Report.csv(ctx.db, ctx.today) : await ctx.vault.backup();
+      if (!ui.isConnected) return;
+      const filename = (csv ? 'budget-' : 'backup-') + ctx.today + '.' + kind;
+      const type = csv ? 'text/csv' : 'application/json';
+      const blob = new Blob([data], { type });
+      let file;
+      try {
+        const candidate = new File([blob], filename, { type });
+        if (navigator.share && navigator.canShare?.({ files: [candidate] })) file = candidate;
+      } catch { /* системная отправка файлов доступна не во всех WebView */ }
+      const canDownload = typeof URL.createObjectURL === 'function' && 'download' in document.createElement('a');
+      const note = csv
+        ? 'в таблице все записи без шифрования. сохрани её в надёжном месте. для восстановления нужна копия JSON.'
+        : 'данные зашифрованы. сохрани файл отдельно от устройства. для восстановления понадобится твой нынешний пароль.';
+      ui.innerHTML = `
+        <div><strong>${ctx.esc(filename)}</strong> · ${size(blob.size)}</div>
+        <p class="hint">${note}</p>
+        ${canDownload ? `<button class="primary" type="button" data-download>${ctx.icon('download')}скачать файл</button>` : ''}
+        ${file ? `<button class="${canDownload ? 'secondary' : 'primary'}" type="button" data-share>${ctx.icon('share')}поделиться файлом</button>` : ''}
+        <button class="${canDownload || file ? 'secondary' : 'primary'}" type="button" data-copy>${ctx.icon('copy')}скопировать ${csv ? 'CSV' : 'копию'}</button>
+        <p class="hint" role="status" data-info>если Telegram не сохраняет файл, скопируй текст${csv ? ' в файл .csv' : ' для вставки при восстановлении'}.</p>
+        <details><summary>показать текст</summary>
+          <textarea aria-label="текст выгрузки" readonly rows="5" spellcheck="false" style="width:100%;margin-top:8px"></textarea>
+        </details>`;
+      const info = ui.querySelector('[data-info]');
+      const details = ui.querySelector('details');
+      const field = ui.querySelector('textarea');
+      field.value = data;
+      field.onfocus = () => field.select();
+      if (canDownload) ui.querySelector('[data-download]').onclick = () => {
+        const link = document.createElement('a');
+        try {
+          const href = URL.createObjectURL(blob);
+          setTimeout(() => URL.revokeObjectURL(href), 45000);
+          link.href = href;
+          link.download = filename;
+          link.hidden = true;
+          ui.append(link);
+          link.click();
+          info.textContent = 'проверь загрузки. если файла нет, попробуй скопировать текст.';
+        } catch { info.textContent = 'не удалось начать загрузку. скопируй текст ниже.'; }
+        finally { link.remove(); }
+      };
+      if (file) ui.querySelector('[data-share]').onclick = async () => {
+        try { await navigator.share({ files: [file] }); }
+        catch (e) {
+          if (e.name !== 'AbortError') info.textContent = 'не удалось открыть меню отправки. попробуй скопировать текст.';
+        }
+      };
+      ui.querySelector('[data-copy]').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(data);
+          if (ui.isConnected) ctx.toast(csv ? 'CSV скопирован' : 'копия в буфере обмена');
+        } catch {
+          if (!ui.isConnected) return;
+          info.textContent = 'выдели текст ниже и нажми «копировать».';
+          details.open = true;
+          field.focus();
+          field.select();
+        }
+      };
+    } catch (e) {
+      ui.className = 'error';
+      ui.textContent = e.message || 'не удалось подготовить файл. попробуй ещё раз.';
+    }
+  }
+
+  function summary(db, snap) {
+    const payments = db.items.reduce((sum, item) => sum + (item.payments?.length || 0), 0);
+    return `баланс ${rubles.format(snap.balance / 100)} · на целях ${rubles.format(snap.reserved / 100)}<br>
+      записей ${db.items.length} · платежей и взносов ${payments}`;
+  }
+
+  function confirmImport(ctx, db, snap, bytes) {
+    const current = Ledger.snapshot(ctx.db, ctx.today.slice(0, 7), ctx.today);
+    const view = ctx.sheet('заменить данные?', `
+      <div class="stack" data-confirm>
+        <div><strong>в копии · ${size(bytes)}</strong><p class="hint">${summary(db, snap)}</p></div>
+        <div><strong>сейчас</strong><p class="hint">${summary(ctx.db, current)}</p></div>
+        <p>копия полностью заменит текущие записи. пароль для входа останется прежним. отменить замену нельзя.</p>
+        <div class="error" role="alert"></div>
+        <button type="button" class="danger" data-replace>заменить данные</button>
+        <button type="button" class="secondary" data-cancel>отмена</button>
+      </div>`, () => importData(ctx)).querySelector('[data-confirm]');
+    const replace = view.querySelector('[data-replace]');
+    const cancel = view.querySelector('[data-cancel]');
+    const error = view.querySelector('.error');
+    cancel.onclick = ctx.settings;
+    replace.onclick = async () => {
+      if (replace.disabled || !view.isConnected) return;
+      error.textContent = '';
+      replace.disabled = cancel.disabled = true;
+      replace.textContent = 'восстанавливаю…';
+      try {
+        await ctx.commit(db, 'копия восстановлена');
+      } catch (e) {
+        error.textContent = e.message || 'не удалось сохранить копию. попробуй ещё раз.';
+        replace.disabled = cancel.disabled = false;
+        replace.textContent = 'заменить данные';
+      }
+    };
+  }
+
+  function importData(ctx) {
+    if (!ctx.db) return;
+    const form = ctx.sheet('восстановить из копии', `
+      <form class="stack" autocomplete="off" data-import>
+        <p class="hint">выбери зашифрованный файл JSON или вставь его текст. сначала покажу, что в копии.</p>
+        <label>файл копии<input type="file" accept=".json,application/json" style="max-width:100%"></label>
+        <label>или текст копии<textarea rows="3" placeholder="вставь копию JSON" spellcheck="false" autocapitalize="off"></textarea></label>
+        <label>пароль на момент создания копии<input type="password" maxlength="512" required autocomplete="off"></label>
+        <div class="error" role="alert"></div>
+        <button class="primary" type="submit">${ctx.icon('lock')}проверить копию</button>
+      </form>`, ctx.settings).querySelector('[data-import]');
+    const file = form.querySelector('[type=file]');
+    const text = form.querySelector('textarea');
+    const password = form.querySelector('[type=password]');
+    const button = form.querySelector('[type=submit]');
+    const label = button.innerHTML;
+    const error = form.querySelector('.error');
+    file.onchange = () => { if (file.files[0]) text.value = ''; };
+    text.oninput = () => { if (text.value.trim()) file.value = ''; };
+    form.onsubmit = async e => {
+      e.preventDefault();
+      if (button.disabled || !form.isConnected) return;
+      error.textContent = '';
+      const selected = file.files[0];
+      const bytes = selected ? selected.size : new Blob([text.value]).size;
+      if (!bytes || (!selected && !text.value.trim())) {
+        error.textContent = 'выбери файл или вставь текст копии.';
+        return;
+      }
+      if (bytes > Vault.maxBackupBytes) {
+        error.textContent = 'копия слишком большая. максимум ' + size(Vault.maxBackupBytes) + '.';
+        return;
+      }
+      const secret = password.value;
+      password.value = '';
+      button.textContent = 'проверяю…';
+      file.disabled = text.disabled = password.disabled = button.disabled = true;
+      try {
+        let contents = text.value;
+        if (selected) {
+          try { contents = await selected.text(); }
+          catch { throw new Error('не удалось прочитать файл. попробуй вставить текст копии.'); }
+        }
+        if (!form.isConnected) return;
+        const db = await Vault.restore(contents.trim(), secret);
+        if (!form.isConnected) return;
+        const snap = Ledger.snapshot(db, ctx.today.slice(0, 7), ctx.today);
+        confirmImport(ctx, db, snap, bytes);
+      } catch (err) {
+        error.textContent = err.message || 'проверь пароль и файл копии.';
+        file.disabled = text.disabled = password.disabled = button.disabled = false;
+        button.innerHTML = label;
+      }
+    };
+  }
+
+  globalThis.Transfer = Object.freeze({ export: exportData, import: importData });
+})();
+
+;
+'use strict';
+const paths={
+ home:'M3 10 12 3 21 10V19Q21 21 19 21H15V14H9V21H5Q3 21 3 19Z',
+ income:'M18 5 5 18M5 7V18H16',expense:'M6 19 19 6M8 6H19V17',
+ goal:'M21 12A9 9 0 1 1 12 3 M16.8 12A4.8 4.8 0 1 1 12 7.2M12 12 21 3M17 3V7H21',
+ debt:'M5 3 7 5 9.5 3 12 5 14.5 3 17 5 19 3V21L17 19 14.5 21 12 19 9.5 21 7 19 5 21ZM9 10H15M9 14H13',
+ settings:'M3 7H8M14 7H21M3 17H12M18 17H21M14 7A3 3 0 1 1 8 7A3 3 0 1 1 14 7ZM18 17A3 3 0 1 1 12 17A3 3 0 1 1 18 17Z',
+ wallet:'M20 8V7a1 1 0 0 0-1-1H5a2 2 0 0 1 0-4h12v4M3 4v14q0 2 2 2h13q2 0 2-2v-2m1-6h-5a3 3 0 0 0 0 6h5zM16 13h.1',
+ plus:'M12 4V20M4 12H20',minus:'M5 12H19',x:'M5 5 19 19M5 19 19 5',next:'M9 5 16 12 9 19',back:'M15 5 8 12 15 19',down:'M5 9 12 16 19 9',
+ check:'M4 12 9.5 17 20 6',clock:'M21 12A9 9 0 1 1 3 12 9 9 0 1 1 21 12ZM12 7V12L16 14',
+ download:'M4 16V20H20V16M12 3V15M7 10 12 15 17 10',upload:'M4 16V20H20V16M12 15V3M7 8 12 3 17 8',
+ copy:'M9 8H20V21H9ZM15 5V3H4V16H6',share:'M4 11V20H20V11M12 15V3M7 8 12 3 17 8',
+ lock:'M5 10H19V21H5ZM8 10V7a4 4 0 0 1 8 0v3M12 14V17',
+ edit:'M4 15 16 3 21 8 9 20 3 21ZM13 6 18 11',del:'M3 6H21M9 6V3H15V6M5 6 6 21H18L19 6M10 10V17M14 10V17',
+ eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12 3 3 0 1 1 15 12Z',
+ hide:'M3 3 21 21M5 6Q3 9 2 12Q8 21 16 18M9 5Q17 3 22 12L19 16M10 10Q8 15 14 14',
+ repeat:'M20 10V9Q20 5 16 5H5L8 2M5 5 8 8M4 14V15Q4 19 8 19H19L16 22M19 19 16 16',
+ star:'M12 2C13 9 15 11 22 12 15 13 13 15 12 22 11 15 9 13 2 12 9 11 11 9 12 2Z',
+ info:'M21 12A9 9 0 1 1 3 12 9 9 0 1 1 21 12ZM12 11V16M12 7.5V8',
+ calendar:'M5 5H19Q21 5 21 7V18Q21 20 19 20H5Q3 20 3 18V7Q3 5 5 5ZM8 3V7M16 3V7M3 10H21',
+ arrow:'M4 12H20M14 6 20 12 14 18',pie:'M10 3V14H21A9 9 0 1 1 10 3ZM14 2Q21 3 22 10H14Z',
+ search:'M18 10A7.5 7.5 0 1 1 3 10 7.5 7.5 0 1 1 18 10ZM16 16 21 21'
+};
+function icon(name,size=22) {
+ return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]||paths.star}"/></svg>`;
+}
+const symbol=`<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 64 64" fill="none"><g stroke="#c5f990" stroke-width="5.6" transform="rotate(-35 32 32)"><path d="M56 32a24 24 0 1 1-24-24" stroke-linecap="round"/><path d="M45 32a13 13 0 1 1-13-13" stroke-linecap="round"/></g><path fill="#d2c3ff" d="M49 1c1 10 4 13 14 14-10 1-13 4-14 14-1-10-4-13-14-14C45 14 48 11 49 1Z"/><circle cx="32" cy="32" r="4" fill="#c5f990"/></svg>`;
+function brand(){return '<span class="brand">'+symbol+'ближе</span>'}
+// Линии рельефа рисуются как кривые, чтобы не загружать изображения и шрифты.
+function landscape() {
+ let a='',b='';
+ for(let i=0;i<34;i++){
+  a+=`<path d="M-50 ${155+i*2.7} Q70 ${126-i*1.1} 142 ${131+i*1.2} T270 ${84+i*3} Q323 ${42+i*2.4} 420 ${88+i*3.1}"/>`;
+  b+=`<path d="M-30 ${129+i*3} Q100 ${97+i*2.5} 206 ${139+i*1.3} T390 ${107+i*3.4}"/>`;
+ }
+ return `<svg class="land" aria-hidden="true" viewBox="0 0 360 184" preserveAspectRatio="none">
+ <defs>
+ <radialGradient id="sky"><stop stop-color="#ceefa3" stop-opacity=".5"/><stop offset="1" stop-color="#7eb589" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sun" x2="0.35" y2="1"><stop stop-color="#efffc7"/><stop offset=".6" stop-color="#bcf68e"/><stop offset="1" stop-color="#639763"/></linearGradient>
+ <linearGradient id="hill"><stop stop-color="#b3e39e" stop-opacity=".05"/><stop offset=".6" stop-color="#ade598" stop-opacity=".6"/><stop offset="1" stop-color="#c5f990" stop-opacity=".94"/></linearGradient>
+ <linearGradient id="veil" x2="0" y2="1"><stop offset=".38" stop-color="#162c26" stop-opacity="0"/><stop offset="1" stop-color="#14221e" stop-opacity=".8"/></linearGradient>
+ </defs>
+ <circle class="glow" cx="285" cy="64" r="94" fill="url(#sky)"/>
+ <circle class="sun" cx="285" cy="64" r="33" fill="url(#sun)"/>
+ <g fill="#eaffce"><circle cx="219" cy="34" r="1"/><circle cx="352" cy="19" r="1.2"/><circle cx="238" cy="17" r=".7"/><circle cx="178" cy="61" r="1"/>
+ <path d="M232 46q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8"/><path d="M320 10q1 4 5 5-4 1-5 5-1-4-5-5 4-1 5-5"/></g>
+ <path d="M-50 155 Q70 126 142 131 T270 84 Q323 42 420 88V220H-50" fill="#233e32"/>
+ <g fill="none" stroke="url(#hill)" stroke-width=".76">${a}</g>
+ <path d="M-30 129Q100 97 206 139T390 107V220H-30" fill="#21372d"/>
+ <g fill="none" stroke="#91c29e" stroke-opacity=".43" stroke-width=".7">${b}</g>
+ <rect width="360" height="184" fill="url(#veil)"/>
+ </svg>`;
+}
+function ring(value,color){
+ return `<svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" class="ring"><circle cx="24" cy="24" r="20" stroke="#fff" opacity=".10" fill="none" stroke-width="4"/><circle class="arc" cx="24" cy="24" r="20" fill="none" pathLength="100" stroke="${color}" stroke-width="4" stroke-linecap="round" transform="rotate(-90 24 24)" stroke-dasharray="${Math.min(value,100)} 100"/></svg>`;
+}
+
+;
+'use strict';
+const $=q=>document.querySelector(q),app=$('#app'),modal=$('#modal');
+const esc=x=>String(x??'').replace(/[<>"'&]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+const kinds={home:'обзор',income:'доходы',expense:'расходы',debt:'обязательства',goal:'цели'};
+const single={income:'доход',expense:'расход',debt:'обязательство',goal:'цель'};
+const colors=['#c9f994','#cbb9ff','#ffc599','#95d8ff','#ffc1d9'];
+const categories={income:['зарплата','подработка','продажи','подарки','возврат'],expense:['продукты','кафе','транспорт','жильё','подписки','покупки','здоровье','отдых','связь','обучение'],debt:['долг','рассрочка','кредит','налоги']};
+const telegram=window.Telegram?.WebApp,local=location.protocol==='file:',cloud=!local&&!!telegram?.initData;
+const now=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let today=now(),month=today.slice(0,7),view='home',db=null,s=null,demo=false,vault=null,exists=false,busy=false,hide=false,backFn=null,timer,lockTimer,last=Date.now(),hiddenAt=0,gen=0;
+const ym=x=>x.slice(0,7),dateFormat=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('ru-RU',o).replace(/\s?г\.$/,'');
+const dateLabel=d=>d===today?'сегодня':dateFormat(d,{day:'numeric',month:'short',...(d.slice(0,4)!==today.slice(0,4)?{year:'numeric'}:{})}).replace(/\./g,'');
+const monthLabel=m=>dateFormat(m+'-01',{month:'long',year:'numeric'});
+const amountText=v=>(v/100).toLocaleString('ru-RU',{minimumFractionDigits:v%100?2:0,maximumFractionDigits:2}).replace('-','−');
+const money=(v,sign=false)=>hide?'••• ₽':(sign&&v>0?'+':'')+amountText(v)+' ₽';
+const fieldAmount=v=>v==null?'':(v/100).toFixed(2).replace(/\.00$/,'').replace('.',',');
+const sum=(list,field='remaining')=>list.reduce((a,x)=>a+x[field],0);
+const btn=(a,html,cl='',attrs='')=>`<button type="button" class="${cl}" data-a="${a}" ${attrs}>${html}</button>`;
+const ib=(a,i,label,cl='round')=>btn(a,icon(i),cl,`aria-label="${label}" title="${label}"`);
+const find=id=>db.items.find(x=>x.id===id);
+const haptic=()=>{try{if(cloud&&telegram.isVersionAtLeast('6.1'))telegram.HapticFeedback.notificationOccurred('success')}catch{}};
+function toast(text){let n=$('#toast');clearTimeout(timer);(modal.open?modal:document.body).append(n);n.textContent=text;n.classList.add('on');timer=setTimeout(()=>n.classList.remove('on'),2900)}
+function err(e){let out=modal.open?modal.querySelector('[data-error]'):app.querySelector('[data-error]');if(out){out.textContent=e.message;out.scrollIntoView({block:'nearest'})}else toast(e.message)}
+function buttons(){
+ if(!cloud||!telegram.isVersionAtLeast('6.1'))return;
+ try{telegram.BackButton[modal.open||view!=='home'||demo?'show':'hide']();if(telegram.isVersionAtLeast('6.2'))telegram[modal.open&&modal.querySelector('form')?'enableClosingConfirmation':'disableClosingConfirmation']()}catch{}
+}
+function dismiss(){backFn=null;document.body.append($('#toast'));if(modal.open)modal.close();modal.innerHTML='';document.body.classList.remove('show');buttons()}
+function back(){if(busy)return;if(modal.open){backFn?backFn():dismiss()}else if(view!=='home')navigate('home');else if(demo)lock()}
+function sheet(title,html,cb=null){
+ document.body.append($('#toast'));backFn=cb;
+ modal.innerHTML=`<div class="sheethead">${cb?ib('back','back','назад','plain'):''}<h2 id="modal-title">${esc(title)}</h2>${ib('close','x','закрыть','plain')}</div><div class="inner">${html}</div>`;
+ if(!modal.open)modal.showModal();document.body.classList.add('show');modal.scrollTop=0;buttons();return modal.querySelector('.inner');
+}
+modal.addEventListener('cancel',e=>{e.preventDefault();back()});
+modal.addEventListener('click',e=>{if(e.target===modal&&!busy){const r=modal.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)dismiss()}});
+async function waitFor(fn){
+ if(busy)return;busy=true;document.body.classList.add('busy');
+ try{return await fn()}finally{busy=false;document.body.classList.remove('busy')}
+}
+function check(db){Ledger.snapshot(db,ym(today),today);return Ledger.snapshot(db,month,today)}
+async function commit(next,message='сохранено',opts={}){
+ if(!db||busy)throw new Error('открой приложение заново');
+ const start=gen,preview=check(next);await waitFor(async()=>{
+  if(!demo)await vault.save(next);
+  if(start!==gen||!db)return;
+  db=next;s=preview;
+  if(opts.month){month=opts.month;s=check(db)}
+  dismiss();render();if(opts.top)scrollTo(0,0);haptic();toast(message);if(opts.win)celebrate();
+ });
+}
+function celebrate(){
+ let sparks=document.createElement('div');sparks.className='sparks';
+ for(let i=0;i<32;i++)sparks.insertAdjacentHTML('beforeend',`<i style="left:${Math.random()*100}%;background:${colors[i%5]};animation-delay:${Math.random()*.55}s"></i>`);
+ document.body.append(sparks);setTimeout(()=>sparks.remove(),2600)
+}
+function navigate(key){dismiss();view=key;render();scrollTo(0,0)}
+function pickMonth(m){const snap=Ledger.snapshot(db,m,today);s=snap;month=m;dismiss();render();scrollTo(0,0)}
+function lock(){gen++;vault?.lock();db=null;s=null;demo=false;hide=false;view='home';month=ym(today);clearTimeout(lockTimer);dismiss();$('#toast').textContent='';$('#toast').className='';login();scrollTo(0,0)}
+function idle(){
+ if(!db||demo)return;
+ if(Date.now()-last>=300000){lock();return}
+ clearTimeout(lockTimer);lockTimer=setTimeout(idle,300000-(Date.now()-last)+50)
+}
+function touch(){if(db&&!demo&&Date.now()-last>=300000){lock();return}last=Date.now()}
+for(let e of ['pointerdown','keydown','input','scroll'])document.addEventListener(e,touch,{capture:true,passive:true});
+function onVisibility(hidden){
+ if(hidden){if(!hiddenAt)hiddenAt=Date.now();if(db&&!demo)document.body.classList.add('obscure');return}
+ if(db&&!demo&&(hiddenAt&&Date.now()-hiddenAt>30000||Date.now()-last>=300000))lock();
+ hiddenAt=0;document.body.classList.remove('obscure');
+ if(now()!==today){if(month===ym(today))month=ym(now());today=now();if(db){s=check(db);render()}}
+}
+document.addEventListener('visibilitychange',()=>onVisibility(document.hidden));
+window.addEventListener('pagehide',()=>{if(db)lock()});
+const problem='<div class="error" data-error role="alert"></div>';
+function enter(data){
+ today=now();month=ym(today);s=check(data);db=data;last=Date.now();view='home';hide=false;idle();navigate('home')
+}
+function demoStart(){
+ demo=true;today=now();month=ym(today);
+ const data=Ledger.empty();data.opening=8850000;
+ const day=n=>Ledger.dateInMonth('2020-01-'+String(Math.max(1,Math.min(31,n))).padStart(2,'0'),month);
+ const n=+today.slice(8);
+ function add(kind,name,v,date,mode='plan',category='',payments=[]){
+  data.items.push({id:uid(),kind,name,amount:v*100,date,mode,category,payments:payments.map(x=>({id:uid(),amount:x*100,date:day(n-4)}))})
+ }
+ add('goal','путешествие',120000,Ledger.monthAdd(month,4)+'-01','plan','',[45600]);
+ add('goal','резерв',100000,Ledger.monthAdd(month,7)+'-10','plan','',[30000]);
+ add('income','зарплата',65000,day(n-5),'plan','работа',[65000]);
+ add('income','за проект',24000,day(n+2),'plan','подработка');
+ add('income','аванс',32500,day(n+7),'monthly','работа');
+ add('expense','аренда',24000,day(n+3),'monthly','жильё');
+ add('expense','супермаркет',3450,day(n-1),'actual','продукты');
+ add('expense','кофе',280,today,'actual','кафе');
+ add('debt','рассрочка за ноутбук',10000,day(n+5),'plan','рассрочка',[2500]);enter(data)
+}
+function login(){
+ const web=!local&&!cloud;
+ app.innerHTML=`<section class="gate">
+ <div class="header">${brand()}${ib('help','info','как это работает')}</div>
+ <div class="cover">${landscape()}<div><h1>${exists?'с возвращением':'твои цели<br>становятся<br>ближе'}</h1></div></div>
+ ${web?`<h2>открой в Telegram</h2><p class="hint">там можно вести свой бюджет и видеть одни и те же записи на телефоне и компьютере.</p><a class="primary" href="https://t.me/blizhe_plan_bot?startapp">открыть в Telegram ${icon('arrow')}</a>`:
+ `<form id="auth" class="stack" autocomplete="off">
+ <h2>${exists?'открой свой бюджет':'создай пароль'}</h2>
+ <p class="hint">${exists?'введи отдельный пароль от «ближе».':(local?'записи хранятся только в этом браузере.':'записи шифруются до отправки в Telegram.')+' сохрани пароль. восстановить его нельзя.'}</p>
+ <label class="pw"><span class="sr">пароль</span><input type="password" maxlength="512" name="pass" autocomplete="${exists?'current-password':'new-password'}" placeholder="${exists?'пароль':'минимум 10 символов'}" required>${ib('showpass','eye','показать пароль','plain')}</label>
+ ${exists?'':'<label><span class="sr">повтори пароль</span><input name="repeat" type="password" autocomplete="new-password" maxlength="512" placeholder="повтори пароль" required></label>'}
+ ${problem}<button class="primary">${exists?icon('lock',19)+' открыть бюджет':'начать учёт '+icon('arrow',19)}</button>
+ </form>`}
+ ${btn('demo','посмотреть на примере','secondary')}
+ <p class="fine">${local?'автономная версия · без синхронизации':web?'демо работает без сохранения':icon('lock',14)+' зашифровано · облако Telegram'}</p></section>`;
+ let f=$('#auth');if(f)f.onsubmit=async e=>{e.preventDefault();if(busy)return;
+ let password=f.elements.pass.value;
+ try{if(!exists&&f.elements.repeat.value!==password)throw new Error('пароли не совпадают');
+ await waitFor(async()=>{let fresh=!exists;let data;if(fresh){data=Ledger.empty();await vault.init(password,data);exists=true}else data=await vault.unlock(password);
+ enter(data);if(fresh)opening()})}catch(e){err(e)}
+ };
+}
+function info(){
+ let b=sheet('как работает «ближе»',`<div class="stack prose">
+ <h3>с чего начать</h3><p>укажи, сколько денег есть сейчас, включая накопления. добавь цель и отложи на неё часть этой суммы. затем запиши ближайший доход в план.</p>
+ <h3>когда пришли деньги</h3><p>открой план и нажми «получено». можно внести часть суммы. повторно добавлять доход не нужно. так же отмечай расходы и выплаты.</p>
+ <h3>где хранятся данные</h3><p>${local?'только в этом браузере. при очистке данных они исчезнут.':'в Telegram CloudStorage, отдельно для каждого аккаунта. при смене устройства заново открой приложение. вноси изменения на одном устройстве за раз.'} пароль нужен для расшифровки на устройстве. без него записи и копию открыть нельзя.</p>
+ <p>приложение блокируется через 5 минут бездействия или через 30 секунд в фоне. для переноса данных регулярно сохраняй зашифрованную копию.</p>
+ ${cloud?btn('probe','проверить облако Telegram','secondary')+'<p class="hint" id="probe" role="status">проверка создаст и удалит отдельную тестовую запись.</p>':''}</div>`,db?settings:null);
+}
+async function boot(){
+ if(cloud){
+  try{telegram.ready();telegram.expand();if(telegram.isVersionAtLeast('6.1')){telegram.setHeaderColor('#111313');telegram.setBackgroundColor('#111313');telegram.BackButton.onClick(back)}
+  if(telegram.isVersionAtLeast('7.10'))telegram.setBottomBarColor('#171a19');
+  telegram.onEvent('activated',()=>onVisibility(false));telegram.onEvent('deactivated',()=>onVisibility(true))}catch{}
+ }
+ try{
+  if(cloud&&!telegram.isVersionAtLeast('6.9'))throw new Error('для облака обнови Telegram');
+  if(cloud||local){vault=Vault.create(local?null:telegram.CloudStorage);exists=await vault.exists()}
+  login()
+ }catch(e){app.innerHTML=`<section class="gate stack">${brand()}<h2>не получилось открыть бюджет</h2><p class="hint">${esc(e.message)}</p>${btn('retry','повторить','primary')}${btn('demo','посмотреть на примере','secondary')}</section>`}
+}
+
+;
+function group(title,body,act='',label='все'){
+ return `<section><div class="section"><h2>${title}</h2>${act?btn(act,label+icon('next',15),'textbtn'):''}</div>${body}</section>`
+}
+const stack=rows=>`<div class="list">${rows.join('')}</div>`;
+const tag=(i,cl=i)=>`<span class="tag ${cl}">${icon(i,20)}</span>`;
+const emptyRow=(kind,text,action='add:'+kind)=>btn(action,tag('plus',kind)+`<span>${text}</span>`,'row empty');
+const line=(name,value,cl='')=>`<div class="line ${cl}"><span>${name}</span><b>${value}</b></div>`;
+const row=(a,first,title,sub,tail='',cls='')=>btn(a,`${first}<span class="stretch"><b>${esc(title)}</b>${sub?`<small>${sub}</small>`:''}</span>${tail}`,'row '+cls);
+const goRow=(a,i,title,sub='')=>row(a,tag(i),title,sub,icon('next',16));
+const percent=(n,d)=>!d?0:n>=d?100:Math.min(99,Math.floor(100*n/d));
+const bar=(n,color)=>`<div class="track"><div style="width:${Math.min(100,n)}%;background:${color}"></div></div>`;
+const shortMonth=m=>dateFormat(m+'-01',{month:'short',...(m.slice(0,4)!==today.slice(0,4)?{year:'numeric'}:{})}).replace(/\./g,'');
+function goalCard(g,j,big){
+ const color=colors[j%colors.length],p=percent(g.paid,g.amount);
+ const interval=Math.max(1,(+g.date.slice(0,4)- +today.slice(0,4))*12+ +g.date.slice(5,7)- +today.slice(5,7)+1);
+ return btn('detail:'+g.item.id,`<div class="flex"><div class="stretch">
+ <h3>${esc(g.item.name)}</h3><span class="sub ${g.overdue?'warn':''}">${g.closed?'цель достигнута':(g.overdue?'срок прошёл · ':'до ')+dateLabel(g.date)}</span>
+ </div><span class="prog" style="color:${color}">${ring(p,color)}<b>${g.closed?icon('check',22):p+'%'}</b></span></div>
+ <div class="target"><strong>${money(g.paid)}</strong><small>из ${money(g.amount)}</small></div>
+ ${big&&!g.closed?`<div class="pace">осталось ${money(g.remaining)}${interval>1?' · по '+money(Math.ceil(g.remaining/interval))+' в месяц':''}</div>`:''}`,'goalcard'+(big?' full':''));
+}
+function goalGrid(showAll=false){
+ let list=s.goals.filter(x=>!x.closed),done=s.goals.filter(x=>x.closed);
+ if(!showAll&&list.length===0)list=done;
+ const cards=(a,big)=>`<div class="goals ${big?'wide':''}">${a.map((g,i)=>goalCard(g,i,big)).join('')}</div>`;
+ if(!showAll)return list.length?cards(list.slice(0,2),false):emptyRow('goal','на что хочешь накопить?');
+ return (list.length?cards(list,true):emptyRow('goal','добавить цель'))+(done.length?group('достигнуто',cards(done,true)):'')
+}
+function planRow(p,calendar=false){
+ let k=p.item.kind;
+ const date=calendar?`<span class="datebox ${p.overdue?'late':''}"><b>${+p.date.slice(8)}</b><small>${shortMonth(ym(p.date))}</small></span>`:tag(p.closed?'check':p.item.mode==='monthly'?'repeat':k,k);
+ let desc=[!calendar?dateLabel(p.date):'',p.closed?'закрыто':p.overdue?'<em class="warn">срок прошёл</em>':'',p.paid?'учтено '+money(p.paid):'',!p.paid&&p.item.mode==='monthly'?'ежемесячно':'',!p.paid?esc(p.item.category):''].filter(Boolean).join(' · ');
+ return row('detail:'+p.item.id+':'+p.period,date,p.item.name,desc,`<strong class="${p.closed?'sub':k==='income'?'lime':''}">${money(p.closed?p.amount:p.remaining,!p.closed&&k==='income')}</strong>`)
+}
+function factRow(f){
+ const k=f.item.kind;
+ return row(f.payment?'pay:'+f.item.id+':'+f.period+':'+f.payment.id:'detail:'+f.item.id,tag(k),f.item.name,[dateLabel(f.date),esc(f.item.category),f.payment&&f.period!==ym(f.date)&&k!=='goal'?'план · '+shortMonth(f.period):''].filter(Boolean).join(' · '),`<strong class="${k==='income'?'lime':''}">${money(k==='expense'||k==='debt'?-f.amount:f.amount,true)}</strong>`)
+}
+const filterK=(list,k)=>list.filter(x=>x.item.kind===k);
+function home(){
+ const past=month<ym(today),inc=filterK(s.pending,'income'),out=s.pending.filter(x=>x.item.kind!=='income');
+ const nearest=inc.filter(x=>x.period===month),future=month>ym(today),newUser=!db.items.length&&!db.opening;
+ const planned=s.totals.income;
+ const showIncome=!past;
+ const hero=`<div class="hero">${landscape()}<div class="heroMain">
+ ${btn('view:income',`<span class="label">${showIncome?'ещё придёт · ':'получено · '}${shortMonth(month)} ${icon('next',14)}</span><strong class="big ${(showIncome?sum(nearest):planned.actual)>=100000000?'long':''}">${money(showIncome?sum(nearest):planned.actual)}</strong><span class="sub">${showIncome?'получено '+money(planned.actual):'план '+money(planned.plan)}</span>`,'heroBtn')}</div>
+ ${btn('forecast',`<span>свободно сейчас<b>${money(s.free)}</b></span><span>${past?'было к концу месяца':'прогноз на конец'}<b class="${s.forecast<0?'warn':''}">${money(s.forecast)}</b></span>${icon('next',16)}`,'forecast')}</div>`;
+ const incomes=inc.filter(x=>x.period===month),debts=out.filter(x=>!future||x.period===month);
+ return hero+(newUser?btn('opening',icon('wallet',18)+' указать начальный баланс','setup'):'')+
+ group('мои цели',goalGrid(),'view:goal',s.goals.length>2?'все · '+s.goals.length:'все')+
+ (past?group('поступления за месяц',filterK(s.facts,'income').length?stack(filterK(s.facts,'income').map(factRow)):emptyRow('income','записать доход','add:income:actual'),'view:income'):group('ожидаемые доходы',incomes.length?stack(incomes.slice(0,4).map(x=>planRow(x,true))):emptyRow('income','запланировать поступление','add:income:plan'),'view:income',incomes.length>4?'все · '+incomes.length:'все'))+
+ (debts.length?group('к оплате',stack(debts.slice(0,4).map(x=>planRow(x,true))),'due',money(sum(debts))):'')+
+ (s.facts.length?group('последние операции',stack(s.facts.slice(0,3).map(factRow)),'facts'):'')
+}
+function metric(label,value,subtitle,cl='',meter=''){
+ return `<div class="metric ${cl}"><span class="label">${label}</span><strong class="big">${value}</strong>${meter}<span class="sub">${subtitle}</span></div>`;
+}
+
+function flow(k){
+ const inc=k==='income',t=s.totals[k],debt=s.totals.debt;
+ const list=filterK(s.plans,k),older=filterK(s.pending,k).filter(x=>x.period<month);
+ const regular=list.filter(x=>x.item.mode==='monthly'),single=list.filter(x=>x.item.mode!=='monthly');
+ const facts=filterK(s.facts,k);
+ const byCat=new Map();for(let x of facts){let c=x.item.category||'без категории';byCat.set(c,(byCat.get(c)||0)+x.amount)}
+ const cat=[...byCat].sort((a,b)=>b[1]-a[1]);
+ const start=metric(inc?'получено за месяц':'потрачено за месяц',money(t.actual),'план '+money(t.plan)+' · '+(inc?'ожидается ':'к оплате ')+money(t.remaining),k,t.plan?bar(percent(list.reduce((a,x)=>a+Math.min(x.paid,x.amount),0),t.plan),inc?colors[0]:colors[2]):'');
+ const block=(title,rows,mode)=>group(title,rows.length?stack(rows.map(x=>planRow(x))):emptyRow(k,mode==='monthly'?'добавить постоянный расход':'добавить в план','add:'+k+':'+mode),'add:'+k+':'+mode,'добавить');
+ return start+(older.length?group('из прошлых месяцев',stack(older.slice(-5).map(x=>planRow(x))),'older:'+k,'все · '+older.length):'')+
+ (inc?block('по плану',list,'plan'):block('постоянные',regular,'monthly')+block('разовые планы',single,'plan'))+
+ (k==='expense'&&(debt.actual||debt.remaining)?group('включая обязательства',btn('view:debt',line('выплачено отдельно',money(debt.actual))+line('всего ушло',money(debt.actual+t.actual)),'card')):'')+
+ (cat.length>1?group(inc?'по источникам':'по категориям',`<div class="card cats">${cat.map(([c,v],i)=>line(esc(c),money(v))+bar(v*100/t.actual,colors[i%5])).join('')}</div>`):'')+
+ group('по факту',facts.length?stack(facts.map(factRow)):emptyRow(k,inc?'записать доход':'записать расход','add:'+k+':actual'),'add:'+k+':actual','добавить');
+}
+function allDebts(){
+ return db.items.filter(x=>x.kind==='debt').map(item=>{const paid=sum(item.payments,'amount');return {item,period:ym(item.date),date:item.date,amount:item.amount,remaining:item.amount-paid,closed:paid===item.amount,paid,overdue:item.date<today&&paid<item.amount}}).sort((a,b)=>a.date.localeCompare(b.date))
+}
+function debtsPage(){
+ const rows=allDebts(),open=rows.filter(x=>!x.closed),done=rows.filter(x=>x.closed);
+ return metric('осталось выплатить',money(sum(open)),'выплачено '+money(sum(rows,'paid'))+' из '+money(sum(rows,'amount')),'debt',rows.length?bar(percent(sum(rows,'paid'),sum(rows,'amount')),colors[1]):'')+
+ group('по сроку',open.length?stack(open.map(x=>planRow(x,true))):emptyRow('debt','добавить обязательство'))+
+ (done.length?group('закрыто',stack(done.map(x=>planRow(x)))):'')+
+ '<p class="hint bottom">здесь собраны все долги и другие обязательства с конечной суммой. регулярные счета добавляй в постоянные расходы.</p>'
+}
+function goalsPage(){return metric('уже отложено',money(s.reserved),'свободно сейчас '+money(s.free),'goal')+group('в работе',goalGrid(true))+'<p class="hint bottom">взносы на цели уменьшают свободную сумму. общий баланс при этом сохраняется.</p>'}
+function render(){
+ if(!db)return;
+ const pages={home,income:()=>flow('income'),expense:()=>flow('expense'),debt:debtsPage,goal:goalsPage},withMonth=!['goal','debt'].includes(view);
+ app.innerHTML=`<div class="main">
+ ${demo?btn('lock','демо · изменения не сохраняются <b>выйти</b>','demo'):''}
+ <div class="header">${view==='home'?brand():`<h1>${kinds[view]}</h1>`}<div class="flex tools">${ib('hide',hide?'hide':'eye',hide?'показать суммы':'скрыть суммы','plain')}${ib('settings','settings','настройки и экспорт','plain')}${ib(view==='home'?'choose':'add:'+view,'plus','добавить','round add')}</div></div>
+ ${withMonth?`<div class="months">${ib('month:-1','back','предыдущий месяц','plain')}${btn('pick',monthLabel(month)+icon('down',14),'month')}${ib('month:1','next','следующий месяц','plain')}</div>`:''}
+ <main>${pages[view]()}</main>
+ <nav>${Object.entries(kinds).map(([k,name])=>btn('view:'+k,icon(k,22)+'<span>'+name+'</span>',view===k?'active':'',view===k?'aria-current="page"':'')).join('')}</nav></div>`;
+ buttons()
+}
+function forecast(){
+ const past=month<ym(today);
+ const inflow=sum(filterK(s.pending,'income')),out=sum(filterK(s.pending,'expense')),debt=sum(filterK(s.pending,'debt'));
+ let flow=s.free,lowest=flow,when=today;
+ for(let p of s.pending){
+  flow+=p.item.kind==='income'?p.remaining:-p.remaining;
+  if(flow<lowest){lowest=flow;when=p.date}
+ }
+ const atRisk=lowest<0?`<p class="warning">${when<=today?'с учётом платежей на сегодня':'к '+dateLabel(when)} может не хватить ${money(-lowest)}. проверь сроки и суммы в плане.</p>`:'';
+ sheet('баланс и прогноз',`<div class="stack">
+ <div class="card">${line('всего денег сейчас',money(s.balance))}${line('на цели',money(-s.reserved))}${line('свободно сейчас',money(s.free),'total')}</div>
+ ${past?line('свободно на конец · '+shortMonth(month),money(s.forecast)):`<div class="card">${line('ещё придёт',money(inflow,true))}${line('расходы',money(-out))}${line('обязательства',money(-debt))}${line('прогноз · '+shortMonth(month),money(s.forecast),'total')}</div>${atRisk}`}
+ <p class="hint">${past?'для прошлого месяца показан остаток по фактическим операциям на его конец.':'к свободной сумме прибавлены открытые доходы и вычтены предстоящие расходы и обязательства до конца выбранного месяца. учтены и незакрытые планы прошлых месяцев. будущие взносы на цели и незаписанные траты сюда не входят.'}</p>
+ ${!past&&s.pending.length?btn('due','посмотреть планы','secondary'):''}${btn('opening','начальный баланс · '+money(db.opening),'secondary')}</div>`);
+}
+function pick(){
+ let b=sheet('выбери месяц',`<form class="stack"><label>месяц<input type="month" name="month" min="1900-01" max="2199-12" required value="${month}"></label><button class="primary">показать</button>${btn('current','вернуться к текущему','secondary')}</form>`);
+ b.querySelector('form').onsubmit=e=>{e.preventDefault();try{pickMonth(e.target.elements.month.value)}catch(e){err(e)}}
+}
+function settings(){
+ sheet('настройки',`<div class="stack">${stack([goRow('opening','wallet','начальный баланс',money(db.opening)),goRow('csv','download','экспорт в CSV','все операции и планы для Excel'),...(demo?[]:[goRow('json','lock','резервная копия','зашифрованный файл JSON'),goRow('restore','upload','восстановить из копии')]),goRow('help','info','как это работает')])}
+ <p class="hint">${demo?'это пример. при выходе изменения исчезнут.':local?'локальное хранение · только в этом браузере':'шифрование включено · облако Telegram. на другом устройстве открой приложение заново.'}</p>
+ ${btn('lock',icon('lock',18)+(demo?'выйти из демо':'заблокировать'),'secondary')}</div>`)
+}
+
+
+;
+const input=(name,label,value='',attrs='')=>`<label>${label}<input name="${name}" value="${esc(value)}" ${attrs}></label>`;
+const num=(v,label='сумма, ₽',req=true)=>input('amount',label,fieldAmount(v),'class="num" inputmode="decimal" placeholder="0" maxlength="24" '+(req?'required':''));
+const dayInput=(v,label,fact=false)=>input('date',label,v,`type="date" min="1900-01-01" max="${fact?today:'2199-12-31'}" required`);
+function form(title,content,submit,handler,cb,extra=''){
+ const root=sheet(title,`<form class="stack" autocomplete="off">${content}${problem}<button class="primary" type="submit">${submit}</button>${extra}</form>`,cb);
+ const f=root.querySelector('form');
+ f.onsubmit=async e=>{e.preventDefault();if(busy)return;f.querySelector('[data-error]').textContent='';try{await handler(Object.fromEntries(new FormData(f)),f)}catch(e){err(e)}};
+ return f;
+}
+function opening(){
+ form('начальный баланс',num(db.opening||null,'сумма на старте, ₽')+'<p class="hint">сколько у тебя было до первой записи, включая накопления на цели. можно указать минус. изменение сдвинет баланс за все месяцы.</p>','сохранить',d=>commit({...db,opening:Ledger.parse(d.amount)},'начальный баланс обновлён'),null,btn('close','закрыть','textbtn centered'))
+}
+function choose(){
+ sheet('добавить',stack(['expense','income','debt','goal'].map((k,i)=>goRow('add:'+k,k,single[k],['покупка или постоянный платёж','поступление или план','долг или другая выплата','то, на что хочешь накопить'][i]))))
+}
+function newItem(k,mode='',id='',period=''){
+ let item=find(id),isFlow=k==='income'||k==='expense',inc=k==='income',goal=k==='goal',picked=isFlow&&view!=='goal'&&view!=='debt'?month:ym(today);
+ mode=item?.mode||mode||(isFlow?(picked>ym(today)?'plan':'actual'):'plan');
+ const title=item?'изменить запись':({income:'новый доход',expense:'новый расход',goal:'новая цель',debt:'новое обязательство'}[k]);
+ const desc={income:'зарплата, оплата проекта',expense:'продукты, аренда',goal:'поездка, резерв',debt:'имя или назначение'}[k];
+ const canChange=isFlow&&(!item||(!item.payments?.length&&!item.closed&&!item.closedPeriods?.length));
+ const select=canChange?`<div class="seg">${['actual','plan','monthly'].map((m,i)=>`<label><input type="radio" name="mode" value="${m}" ${m===mode?'checked':''}><span>${['факт','план','ежемесячно'][i]}</span></label>`).join('')}</div>`:'';
+ let date=item?.date||(goal?Ledger.dateInMonth(today,Ledger.monthAdd(ym(today),3)):Ledger.dateInMonth(today,picked));
+ const cats=[...new Set([...(categories[k]||[]),...db.items.filter(x=>x.kind===k&&x.category).map(x=>x.category)])];
+ const cat=goal?'':input('category','категория',item?.category,'list="cats" maxlength="80" placeholder="необязательно"')+`<datalist id="cats">${cats.map(c=>`<option value="${esc(c)}"></option>`).join('')}</datalist>`;
+ const main=select+num(item?.amount,goal?'сколько нужно, ₽':k==='debt'?'всего выплатить, ₽':'сумма, ₽')+input('name','название',item?.name,`placeholder="${desc}" maxlength="120" required`)+
+ `<div id="when">${dayInput(date,goal?'срок цели':isFlow?'дата':'срок выплаты')}</div>`+cat+
+ (isFlow?`<div id="until">${input('end','повторять до · необязательно',item?.end,'type="date" min="1900-01-01" max="2199-12-31"')}</div><p id="modeHelp" class="hint"></p>`:'')+
+ (goal&&!item?num(null,'уже отложено, ₽ · необязательно',false).replace('name="amount"','name="saved"')+'<p class="hint">эти деньги должны быть в балансе. взнос уменьшит свободную сумму.</p>':'');
+ let f=form(title,main,item?'сохранить':'добавить',async d=>{
+  const data=structuredClone(db),m=d.mode||mode;
+  let x=item?data.items.find(x=>x.id===id):{id:uid(),kind:k,payments:[]};
+  Object.assign(x,{amount:Ledger.parse(d.amount),name:d.name.trim(),category:d.category?.trim()||'',date:d.date,mode:m});
+  if(m==='monthly'&&d.end)x.end=d.end;else delete x.end;
+  if(goal&&d.saved){let v=Ledger.parse(d.saved);if(v<0)throw new Error('укажи положительный взнос');if(v)x.payments.push({id:uid(),amount:v,date:today})}
+  if(!item)data.items.push(x);
+  const target=isFlow?ym(x.date):month;let go=target;
+  if(item&&m==='monthly'&&month>=target&&(!x.end||Ledger.dateInMonth(x.date,month)<=x.end))go=month;
+  if(!isFlow&&view!=='home'&&view!==k)go=month;
+  await commit(data,item?'изменения сохранены':goal?'цель добавлена':m==='actual'?'операция записана':'добавлено в план',{month:go,top:!item,win:goal&&sum(x.payments,'amount')>=x.amount});
+  if(!item&&db&&view==='home'&&((k==='debt'&&ym(x.date)>month)||(k==='goal'&&s.goals.length>2)))navigate(k);
+ },item?()=>detail(id,period):view==='home'?choose:null);
+ if(isFlow){
+ const update=()=>{
+  const m=f.elements.mode?.value||mode;f.querySelector('#until').hidden=m!=='monthly';f.elements.end.disabled=m!=='monthly';
+  f.querySelector('#when label').firstChild.textContent=m==='monthly'?'первая дата':m==='plan'?'ожидаемая дата':'дата операции';
+  f.elements.date.max=m==='actual'?today:'2199-12-31';
+  f.querySelector('#modeHelp').textContent=m==='monthly'?(item?'правки меняют всю серию. чтобы остановить повторы, задай дату окончания.':'каждый месяц появится новый план. в коротком месяце — в последний доступный день.'):m==='plan'?'баланс изменится, когда отметишь '+(inc?'поступление.':'оплату.'):'если уже есть план, открой его и отметь '+(inc?'поступление':'оплату')+' там.';
+ };f.addEventListener('change',update);update()
+ }
+}
+function recordFor(id,period){
+ const item=find(id);if(item.mode==='actual')return {item,period:ym(item.date),date:item.date};
+ const p=item.mode==='monthly'?period:ym(item.date);
+ const payments=item.payments.filter(x=>!x.period||x.period===p).sort((a,b)=>b.date.localeCompare(a.date));
+ const paid=sum(payments,'amount'),manual=item.mode==='monthly'?item.closedPeriods?.includes(p):item.closed;
+ return {item,period:p,date:Ledger.dateInMonth(item.date,p),payments,paid,remaining:Math.max(0,item.amount-paid),manual}
+}
+function detail(id,period){
+ const r=recordFor(id,period),x=r.item,k=x.kind,isGoal=k==='goal',actual=x.mode==='actual',canClose=k==='income'||k==='expense';
+ period=r.period;
+ let parts=`<div class="stack"><div class="card">
+ ${line(actual?'сумма':isGoal?'цель':k==='debt'?'обязательство':'по плану',money(x.amount),'large')}
+ ${line(actual?'дата':'срок',dateFormat(r.date,{day:'numeric',month:'long',year:'numeric'}))}
+ ${x.category?line('категория',esc(x.category)):''}
+ ${x.mode==='monthly'?line('повтор','ежемесячно'+(x.end?' до '+dateLabel(x.end):'')):''}
+ ${actual?'':line(isGoal?'накоплено':k==='income'?'получено':'оплачено',money(r.paid))+bar(percent(r.paid,x.amount),isGoal?colors[1]:colors[0])+line(r.manual?'остаток закрыт':'осталось',money(r.remaining),'total')}</div>`;
+ if(!actual){
+  if(!r.manual&&r.remaining)parts+=btn('pay:'+id+':'+period,icon('check',19)+(k==='income'?'получено':isGoal?'пополнить':'оплатить'),'primary');
+  if(isGoal&&r.paid)parts+=btn('take:'+id+':'+period,'вернуть в свободные','secondary');
+  if(canClose&&r.remaining)parts+=btn('toggle:'+id+':'+period,r.manual?'снова ждать остаток':'закрыть остаток без операции','secondary');
+  if(r.payments.length)parts+='<h3>история</h3>'+stack(r.payments.map(p=>row('pay:'+id+':'+period+':'+p.id,tag(p.amount<0?'minus':'check',k),dateLabel(p.date),'','<b>'+money(p.amount,true)+'</b>'+icon('next',16))));
+ }
+ parts+=`<div class="pair">${btn('edit:'+id+':'+period,icon('edit',17)+(x.mode==='monthly'?'вся серия':'изменить'),'secondary')}${btn('delete:'+id+':'+period,icon('del',17)+'удалить','danger')}</div></div>`;
+ sheet(x.name,parts)
+}
+async function toggle(id,period){
+ const data=structuredClone(db),x=data.items.find(y=>y.id===id);
+ if(x.mode==='monthly'){let m=new Set(x.closedPeriods);if(m.has(period))m.delete(period);else m.add(period);x.closedPeriods=[...m]}else x.closed=!x.closed;
+ await commit(data,'план обновлён')
+}
+function pay(id,period,pid='',take=false){
+ const r=recordFor(id,period),x=r.item,isGoal=x.kind==='goal',p=r.payments.find(p=>p.id===pid);
+ if(p)take=p.amount<0;
+ const name=p?'изменить операцию':isGoal?(take?'вернуть с цели':'внести на цель'):x.kind==='income'?'получено':'оплата';
+ const text=isGoal?(take?'сумма станет доступна для трат. покупку запиши отдельным расходом.':'взнос учитывается в накоплениях. общий баланс сохранится.'):'можно указать часть суммы. остаток останется в плане.';
+ form(name,`<div class="card">${line(esc(x.name),money(take?r.paid:r.remaining))}</div>`+
+ num(p?Math.abs(p.amount):take?r.paid:isGoal?null:r.remaining)+dayInput(p?.date||today,'дата операции',true)+`<p class="hint">${text}</p>`,'сохранить',async d=>{
+  const val=Ledger.parse(d.amount);if(val<=0)throw new Error('укажи сумму больше нуля');
+  const data=structuredClone(db),it=data.items.find(y=>y.id===id);
+  const entry=p?it.payments.find(y=>y.id===pid):{id:uid()};
+  entry.date=d.date;entry.amount=take?-val:val;if(x.mode==='monthly')entry.period=period;
+  if(!p)it.payments.push(entry);
+  const win=isGoal&&r.remaining>0&&sum(it.payments,'amount')>=x.amount;
+  await commit(data,win?'цель достигнута!':isGoal?(take?'деньги возвращены':'накопления обновлены'):'операция записана',{win})
+ },()=>detail(id,period),p?btn('delete:'+id+':'+period+':'+pid,'удалить операцию','danger'):'')
+}
+function removeDialog(id,period,pid){
+ let x=find(id);
+ let warn=pid?'удалится только эта операция. сумма и остаток пересчитаются.':(x.mode==='monthly'?'будет удалена вся серия за все месяцы. чтобы остановить повторы, измени дату окончания. ':'')+(x.payments?.length?'все связанные операции тоже удалятся, баланс пересчитается.':'запись исчезнет из бюджета.');
+ const root=sheet('удалить запись?',`<div class="stack"><h3>${esc(x.name)}</h3><p class="hint">${warn}</p>${btn('back','оставить','secondary')}<button class="danger" id="remove" type="button">${x.mode==='monthly'&&!pid?'удалить всю серию':'удалить'}</button>${problem}</div>`,()=>detail(id,period));
+ root.querySelector('#remove').onclick=async()=>{if(busy)return;let data=structuredClone(db);if(pid){let it=data.items.find(x=>x.id===id);it.payments=it.payments.filter(p=>p.id!==pid)}else data.items=data.items.filter(x=>x.id!==id);try{await commit(data,'запись удалена')}catch(e){err(e)}}
+}
+document.addEventListener('click',async e=>{
+ const button=e.target.closest('button[data-a]');if(!button||busy)return;
+ const [a,b,c,d]=button.dataset.a.split(':');
+ try{
+  switch(a){
+   case 'close':dismiss();break;
+   case 'back':back();break;
+   case 'lock':lock();break;
+   case 'retry':location.reload();break;
+   case 'demo':demoStart();break;
+   case 'showpass':{let f=$('#auth');for(let p of f.querySelectorAll('input'))p.type=p.type==='password'?'text':'password';let on=f.elements.pass.type==='text';button.innerHTML=icon(on?'hide':'eye');button.setAttribute('aria-label',on?'скрыть пароль':'показать пароль');break}
+   case 'hide':hide=!hide;render();break;
+   case 'help':info();break;
+   case 'probe':{const label=$('#probe');label.textContent='проверяю запись и повторное чтение…';try{await waitFor(()=>Vault.probe(telegram.CloudStorage));label.textContent='готово · запись, обновление и чтение работают. тестовые данные удалены.'}catch(e){label.textContent=e.message}break}
+   case 'settings':settings();break;
+   case 'view':navigate(b);break;
+   case 'pick':pick();break;
+   case 'current':pickMonth(ym(today));break;
+   case 'month':pickMonth(Ledger.monthAdd(month,+b));break;
+   case 'forecast':forecast();break;
+   case 'opening':opening();break;
+   case 'choose':choose();break;
+   case 'add':newItem(b,c);break;
+   case 'edit':newItem(find(b).kind,null,b,c);break;
+   case 'detail':detail(b,c);break;
+   case 'pay':pay(b,c,d);break;
+   case 'take':pay(b,c,'',true);break;
+   case 'toggle':await toggle(b,c);break;
+   case 'delete':removeDialog(b,c,d);break;
+   case 'due':sheet('открытые планы',stack(s.pending.map(x=>planRow(x,true))));break;
+   case 'older':sheet('из прошлых месяцев',stack(filterK(s.pending,b).filter(x=>x.period<month).map(x=>planRow(x,true))));break;
+   case 'facts':sheet('операции за месяц',stack(s.facts.map(factRow)));break;
+   case 'csv':case 'json':case 'restore':{
+    const stamp=gen;const ctx={db,today,vault,icon,esc,toast,settings,commit:(...args)=>{if(stamp!==gen)throw new Error('открой приложение заново');return commit(...args)},sheet:(...args)=>{if(stamp!==gen)return document.createElement('div');return sheet(...args)}};
+    if(a==='restore')await Transfer.import(ctx);else await Transfer.export(ctx,a);break
+   }
+  }
+ }catch(e){err(e)}
+});
+boot();
+
+})();</script>
+</body></html>
