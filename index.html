@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rahbmhCbA4lATWQDJwd22Nwd40lCaXZdL15Q+RWpA80=' https://telegram.org/js/telegram-web-app.js; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hha4WDkpAUvikBhnVMVlDpt4zinPQho9n7rN4c1Lhkw=' https://telegram.org/js/telegram-web-app.js; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>ближе · мои финансы</title>
 <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1256,11 +1256,19 @@ function forecast(){
  const past=month<ym(today);
  const inflow=sum(filterK(s.pending,'income')),out=sum(filterK(s.pending,'expense')),debt=sum(filterK(s.pending,'debt'));
  let flow=s.free,lowest=flow,when=today;
- for(let p of s.pending){
-  flow+=p.item.kind==='income'?p.remaining:-p.remaining;
-  if(flow<lowest){lowest=flow;when=p.date}
+ const byDay=new Map();
+ for(const p of s.pending){
+  const date=p.date<today?today:p.date;
+  if(!byDay.has(date))byDay.set(date,{income:0,expense:0});
+  byDay.get(date)[p.item.kind==='income'?'income':'expense']+=p.remaining;
  }
- const atRisk=lowest<0?`<p class="warning">${when<=today?'с учётом платежей на сегодня':'к '+dateLabel(when)} может не хватить ${money(-lowest)}. проверь сроки и суммы в плане.</p>`:'';
+ // Without times, show the conservative case: expenses may clear first.
+ for(const [date,{income,expense}] of [...byDay].sort(([a],[b])=>a.localeCompare(b))){
+  flow-=expense;
+  if(flow<lowest){lowest=flow;when=date}
+  flow+=income;
+ }
+ const atRisk=lowest<0?`<p class="warning">${when<=today?'с учётом платежей на сегодня':'к '+dateLabel(when)} может не хватить ${money(-lowest)}. внутри дня считаю расходы раньше доходов.</p>`:'';
  sheet('баланс и прогноз',`<div class="stack">
  <div class="card">${line('всего денег сейчас',money(s.balance))}${line('на цели',money(-s.reserved))}${line('свободно сейчас',money(s.free),'total')}</div>
  ${past?line('свободно на конец · '+shortMonth(month),money(s.forecast)):`<div class="card">${line('ещё придёт',money(inflow,true))}${line('расходы',money(-out))}${line('обязательства',money(-debt))}${line('прогноз · '+shortMonth(month),money(s.forecast),'total')}</div>${atRisk}`}
@@ -1273,7 +1281,7 @@ function pick(){
 }
 function settings(){
  sheet('настройки',`<div class="stack">${stack([goRow('opening','wallet','начальный баланс',money(db.opening)),goRow('csv','download','экспорт в CSV','все операции и планы для Excel'),...(demo?[]:[goRow('json','lock','резервная копия','зашифрованный файл JSON'),goRow('restore','upload','восстановить из копии')]),goRow('help','info','как это работает')])}
- <p class="hint">${demo?'это пример. при выходе изменения исчезнут.':local?'локальное хранение · только в этом браузере':'шифрование включено · облако Telegram. на другом устройстве открой приложение заново.'}</p>
+ <p class="hint">${demo?'это пример. при выходе изменения исчезнут.':local?'локальное хранение · только в этом браузере':'шифрование включено · облако Telegram. редактируй на одном устройстве. перед сменой устройства закрой приложение на предыдущем.'}</p>
  ${btn('lock',icon('lock',18)+(demo?'выйти из демо':'заблокировать'),'secondary')}</div>`)
 }
 
