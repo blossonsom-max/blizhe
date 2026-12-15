@@ -7,8 +7,8 @@
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hha4WDkpAUvikBhnVMVlDpt4zinPQho9n7rN4c1Lhkw=' https://telegram.org/js/telegram-web-app.js; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>ближе · мои финансы</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+rEjppawnkWNv/7VdkIzYZziuvOK1ITdipKWQ7sv9Yg=' https://telegram.org/js/telegram-web-app.js; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Бюджет вперёд</title>
 <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;--bg:#111313;--fg:#f4f6f2;--muted:#a3aca6;--lime:#c5f990;--panel:#1b1f1e;--edge:#2b302e;--gap:clamp(14px,4.7vw,23px);--safe:max(9px,env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px));font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;background:var(--bg);color:var(--fg);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
@@ -29,7 +29,7 @@ p,small,.hint,.sub{line-height:1.45}p{overflow-wrap:anywhere}small,.hint,.sub,.f
 .pair>*{flex:1}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
 .gate,.main{margin:auto;max-width:560px;padding:calc(10px + var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px)) var(--gap) calc(94px + var(--safe))}
 .gate{max-width:464px;padding-bottom:calc(22px + var(--safe));min-height:min(100vh,800px);display:flex;flex-direction:column;gap:14px;justify-content:center}
-.header{min-height:50px;gap:6px}.tools{gap:4px}.brand{display:inline-flex;align-items:center;gap:7px;letter-spacing:-.06em;font-size:27px;font-weight:690}.brand svg{width:34px;height:34px}
+.header{min-height:50px;gap:6px}.tools{gap:4px}.brand{display:inline-flex;align-items:center;gap:6px;letter-spacing:-.035em;font-size:clamp(17px,5.2vw,24px);font-weight:690;white-space:nowrap}.brand svg{width:clamp(26px,7vw,34px);height:clamp(26px,7vw,34px)}
 .round,.plain{display:inline-grid;flex-shrink:0;place-items:center;width:40px;height:40px;border-radius:50%;color:#dbdfdb}.round{background:#242827}.round.add{background:var(--lime);color:#182014;margin-left:5px;width:42px;height:42px}.round.add svg{width:25px;height:25px}
 .splash{min-height:80vh;display:flex;justify-content:center;align-items:center;font-size:32px;font-weight:700;letter-spacing:-1.6px}.splash span{color:var(--lime);margin-left:5px}
 .cover,.hero{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;background:linear-gradient(112deg,#253a30,#263f36 60%,#243932);box-shadow:inset 0 0 0 1px #ffffff08}
@@ -103,7 +103,7 @@ input::placeholder,textarea::placeholder{font-size:15px;color:#929b94;opacity:1;
 </style>
 </head>
 <body>
-<div id="app"><div class="splash">ближе<span>✦</span></div></div>
+<div id="app"><div class="splash">Бюджет вперёд<span aria-hidden="true">✦</span></div></div>
 <dialog id="modal" aria-labelledby="modal-title"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>(()=>{
@@ -985,7 +985,7 @@ function icon(name,size=22) {
  return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]||paths.star}"/></svg>`;
 }
 const symbol=`<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 64 64" fill="none"><g stroke="#c5f990" stroke-width="5.6" transform="rotate(-35 32 32)"><path d="M56 32a24 24 0 1 1-24-24" stroke-linecap="round"/><path d="M45 32a13 13 0 1 1-13-13" stroke-linecap="round"/></g><path fill="#d2c3ff" d="M49 1c1 10 4 13 14 14-10 1-13 4-14 14-1-10-4-13-14-14C45 14 48 11 49 1Z"/><circle cx="32" cy="32" r="4" fill="#c5f990"/></svg>`;
-function brand(){return '<span class="brand">'+symbol+'ближе</span>'}
+function brand(){return '<span class="brand">'+symbol+'<span>Бюджет вперёд</span></span>'}
 // Линии рельефа рисуются как кривые, чтобы не загружать изображения и шрифты.
 function landscape() {
  let a='',b='';
@@ -1117,11 +1117,11 @@ function login(){
  const web=!local&&!cloud;
  app.innerHTML=`<section class="gate">
  <div class="header">${brand()}${ib('help','info','как это работает')}</div>
- <div class="cover">${landscape()}<div><h1>${exists?'с возвращением':'твои цели<br>становятся<br>ближе'}</h1></div></div>
+ <div class="cover">${landscape()}<div><h1>${exists?'с возвращением':'сколько<br>останется?'}</h1></div></div>
  ${web?`<h2>открой в Telegram</h2><p class="hint">там можно вести свой бюджет и видеть одни и те же записи на телефоне и компьютере.</p><a class="primary" href="https://t.me/blizhe_plan_bot?startapp">открыть в Telegram ${icon('arrow')}</a>`:
  `<form id="auth" class="stack" autocomplete="off">
  <h2>${exists?'открой свой бюджет':'создай пароль'}</h2>
- <p class="hint">${exists?'введи отдельный пароль от «ближе».':(local?'записи хранятся только в этом браузере.':'записи шифруются до отправки в Telegram.')+' сохрани пароль. восстановить его нельзя.'}</p>
+ <p class="hint">${exists?'введи пароль, который использовал для старого бюджета.':(local?'записи хранятся только в этом браузере.':'записи шифруются до отправки в Telegram.')+' сохрани пароль. восстановить его нельзя.'}</p>
  <label class="pw"><span class="sr">пароль</span><input type="password" maxlength="512" name="pass" autocomplete="${exists?'current-password':'new-password'}" placeholder="${exists?'пароль':'минимум 10 символов'}" required>${ib('showpass','eye','показать пароль','plain')}</label>
  ${exists?'':'<label><span class="sr">повтори пароль</span><input name="repeat" type="password" autocomplete="new-password" maxlength="512" placeholder="повтори пароль" required></label>'}
  ${problem}<button class="primary">${exists?icon('lock',19)+' открыть бюджет':'начать учёт '+icon('arrow',19)}</button>
@@ -1136,24 +1136,48 @@ function login(){
  };
 }
 function info(){
- let b=sheet('как работает «ближе»',`<div class="stack prose">
+ let b=sheet('как работает «Бюджет вперёд»',`<div class="stack prose">
  <h3>с чего начать</h3><p>укажи, сколько денег есть сейчас, включая накопления. добавь цель и отложи на неё часть этой суммы. затем запиши ближайший доход в план.</p>
  <h3>когда пришли деньги</h3><p>открой план и нажми «получено». можно внести часть суммы. повторно добавлять доход не нужно. так же отмечай расходы и выплаты.</p>
  <h3>где хранятся данные</h3><p>${local?'только в этом браузере. при очистке данных они исчезнут.':'в Telegram CloudStorage, отдельно для каждого аккаунта. при смене устройства заново открой приложение. вноси изменения на одном устройстве за раз.'} пароль нужен для расшифровки на устройстве. без него записи и копию открыть нельзя.</p>
  <p>приложение блокируется через 5 минут бездействия или через 30 секунд в фоне. для переноса данных регулярно сохраняй зашифрованную копию.</p>
  ${cloud?btn('probe','проверить облако Telegram','secondary')+'<p class="hint" id="probe" role="status">проверка создаст и удалит отдельную тестовую запись.</p>':''}</div>`,db?settings:null);
 }
+const newBudgetLink='https://t.me/blizhe_plan_bot/verify_blizhe';
+let legacyOpening=false;
+function launchChoice(){
+ app.innerHTML=`<section class="gate">
+ <div class="header">${brand()}</div>
+ <div class="cover">${landscape()}<div><h1>планируй<br>вперёд</h1></div></div>
+ <h2>какой бюджет открыть?</h2>
+ <a id="open-new-budget" class="primary" href="${newBudgetLink}" rel="noopener noreferrer">открыть новый бюджет ${icon('arrow')}</a>
+ ${btn('legacy-budget','открыть старый бюджет','secondary')}
+ <p class="hint">новый бюджет поддерживает смену пароля. прежние записи остались в старом бюджете.</p>
+ </section>`;
+ const link=$('#open-new-budget');
+ link.onclick=e=>{
+  if(typeof telegram?.openTelegramLink!=='function')return;
+  try{telegram.openTelegramLink(newBudgetLink);e.preventDefault()}catch{}
+ };
+}
 async function boot(){
  if(cloud){
   try{telegram.ready();telegram.expand();if(telegram.isVersionAtLeast('6.1')){telegram.setHeaderColor('#111313');telegram.setBackgroundColor('#111313');telegram.BackButton.onClick(back)}
   if(telegram.isVersionAtLeast('7.10'))telegram.setBottomBarColor('#171a19');
   telegram.onEvent('activated',()=>onVisibility(false));telegram.onEvent('deactivated',()=>onVisibility(true))}catch{}
+  launchChoice();return;
  }
+ await openLegacy();
+}
+async function openLegacy(){
+ if(legacyOpening)return;
+ legacyOpening=true;
  try{
   if(cloud&&!telegram.isVersionAtLeast('6.9'))throw new Error('для облака обнови Telegram');
   if(cloud||local){vault=Vault.create(local?null:telegram.CloudStorage);exists=await vault.exists()}
   login()
  }catch(e){app.innerHTML=`<section class="gate stack">${brand()}<h2>не получилось открыть бюджет</h2><p class="hint">${esc(e.message)}</p>${btn('retry','повторить','primary')}${btn('demo','посмотреть на примере','secondary')}</section>`}
+ finally{legacyOpening=false}
 }
 
 ;
@@ -1395,6 +1419,7 @@ document.addEventListener('click',async e=>{
  const [a,b,c,d]=button.dataset.a.split(':');
  try{
   switch(a){
+   case 'legacy-budget':if(cloud&&!vault)await openLegacy();break;
    case 'close':dismiss();break;
    case 'back':back();break;
    case 'lock':lock();break;
